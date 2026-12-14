@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# local data
+backend/syn6_dev.db
+backend/media/*
+!backend/media/.gitkeep
+
+# node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# separate older checkout of this repo
+s6electronics-/
