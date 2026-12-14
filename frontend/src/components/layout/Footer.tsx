@@ -6,7 +6,7 @@ const columns = [
   { title: 'Shop', links: [['All products', '/shop'], ['New arrivals', '/new-arrivals'], ['Best sellers', '/best-sellers'], ['Special offers', '/offers'], ['DIY kits', '/category/diy-kits']] },
   { title: 'Categories', links: [['Microcontrollers', '/category/microcontrollers'], ['Sensors', '/category/sensors'], ['Modules', '/category/electronic-modules'], ['Power supply', '/category/power-supply'], ['Robotics', '/category/robotics-automation']] },
   { title: 'Support', links: [['My account', '/account'], ['Order tracking', '/track-order'], ['Shipping policy', '/shipping-policy'], ['Returns & refunds', '/returns'], ['FAQ', '/faq'], ['Contact us', '/contact']] },
-  { title: 'Company', links: [['About us', '/about'], ['Privacy policy', '/privacy'], ['Terms & conditions', '/terms']] },
+  { title: 'Company', links: [['About us', '/about'], ['Privacy policy', '/privacy'], ['Terms & conditions', '/terms'], ['Photo credits', '/credits']] },
 ] as const
 
 const socials = ['Instagram', 'YouTube', 'LinkedIn', 'GitHub']

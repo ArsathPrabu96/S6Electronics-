@@ -80,7 +80,7 @@ export function Navbar() {
               <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-elevated p-3 shadow-card">
                 {categories.map((c) => (
                   <Link key={c.slug} to={`/category/${c.slug}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-card">
-                    <img src={c.image} alt="" className="size-10 rounded-lg bg-card object-contain" />
+                    <img src={c.image} alt="" className="size-10 rounded-lg bg-card object-cover" />
                     <span>
                       <span className="block text-sm font-semibold">{c.name}</span>
                       <span className="block text-xs text-fg-3">{c.description}</span>
@@ -146,7 +146,7 @@ export function Navbar() {
                 {categories.map((c) => (
                   <li key={c.slug}>
                     <Link to={`/category/${c.slug}`} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-fg-2 hover:bg-card hover:text-fg">
-                      <img src={c.image} alt="" className="size-8" />
+                      <img src={c.image} alt="" className="size-8 rounded-md object-cover" />
                       {c.name}
                     </Link>
                   </li>

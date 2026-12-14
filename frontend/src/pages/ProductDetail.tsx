@@ -10,7 +10,7 @@ import { Rating } from '../components/ui/Rating'
 import { getCategory } from '../data/categories'
 import { getProduct, getProductById, products } from '../data/products'
 import { useSeo } from '../hooks/useSeo'
-import { discountPercent, formatINR } from '../lib/format'
+import { discountPercent, formatINR, isPhoto } from '../lib/format'
 import { useShop } from '../store/ShopContext'
 import NotFound from './NotFound'
 
@@ -39,7 +39,7 @@ function ZoomImage({ src, alt }: { src: string; alt: string }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="absolute inset-0 m-auto h-[82%] w-auto transition-transform duration-200 ease-out"
+          className={`absolute inset-0 transition-transform duration-200 ease-out ${isPhoto(src) ? 'size-full object-cover' : 'm-auto h-[82%] w-auto'}`}
           style={{ transformOrigin: origin, transform: zoom ? 'scale(2)' : 'scale(1)' }}
         />
       </AnimatePresence>
@@ -161,9 +161,9 @@ export default function ProductDetail() {
                     onClick={() => setImgIndex(i)}
                     aria-label={`Show image ${i + 1}`}
                     aria-pressed={imgIndex === i}
-                    className={`grid aspect-[143/120] place-items-center rounded-[14px] border bg-card transition ${imgIndex === i ? 'border-2 border-blue' : 'border-line hover:border-line-strong'}`}
+                    className={`grid aspect-[143/120] place-items-center overflow-hidden rounded-[14px] border bg-card transition ${imgIndex === i ? 'border-2 border-blue' : 'border-line hover:border-line-strong'}`}
                   >
-                    <img src={src} alt="" className="h-4/5 w-auto" />
+                    <img src={src} alt="" className={isPhoto(src) ? 'size-full object-cover' : 'h-4/5 w-auto'} />
                   </button>
                 ))}
               </div>

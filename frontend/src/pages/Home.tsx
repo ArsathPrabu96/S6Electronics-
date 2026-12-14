@@ -14,34 +14,30 @@ import { useSeo } from '../hooks/useSeo'
 import { formatINR } from '../lib/format'
 import { useShop } from '../store/ShopContext'
 
-const floatItems = [
-  { src: '/products/esp32.svg', cls: 'right-[22%] top-[14%] w-[300px] xl:w-[360px]', delay: 0, rotate: -8 },
-  { src: '/products/uno.svg', cls: 'right-[2%] top-[6%] w-[220px]', delay: 0.8, rotate: 10 },
-  { src: '/products/ultrasonic.svg', cls: 'right-[4%] top-[52%] w-[200px]', delay: 1.4, rotate: -6 },
-  { src: '/products/oled.svg', cls: 'right-[42%] top-[56%] w-[150px]', delay: 2, rotate: 8 },
-]
-
 function Hero() {
   const reduce = useReducedMotion()
   const { addToCart } = useShop()
   const esp = getProduct('esp32-devkit-v1-30-pin')
 
   return (
-    <section className="relative overflow-hidden border-b border-line bg-[radial-gradient(ellipse_at_70%_40%,#0f2a52_0%,#080b12_60%)]">
+    <section className="relative overflow-hidden border-b border-line bg-base">
+      <motion.div
+        className="pointer-events-none absolute inset-0"
+        initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        aria-hidden
+      >
+        <img
+          src="/images/hero-components.jpg"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_50%] opacity-60 lg:w-[72%] lg:opacity-100"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#080b12_0%,#080b12_30%,rgba(8,11,18,0.75)_48%,rgba(8,11,18,0)_70%)] max-lg:bg-[linear-gradient(180deg,rgba(8,11,18,0.3)_0%,#080b12_75%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-base to-transparent" />
+      </motion.div>
       <CircuitBackground />
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block" aria-hidden>
-        {floatItems.map((f) => (
-          <motion.img
-            key={f.src}
-            src={f.src}
-            alt=""
-            className={`absolute drop-shadow-[0_30px_40px_rgba(22,119,255,0.25)] ${f.cls}`}
-            initial={reduce ? false : { opacity: 0, y: 40, rotate: f.rotate }}
-            animate={reduce ? { rotate: f.rotate } : { opacity: 1, y: [0, -12, 0], rotate: f.rotate }}
-            transition={reduce ? undefined : { opacity: { duration: 0.8, delay: f.delay * 0.3 }, y: { duration: 6, delay: f.delay, repeat: Infinity, ease: 'easeInOut' } }}
-          />
-        ))}
-      </div>
 
       <div className="container-x relative grid min-h-[560px] items-center py-16 lg:min-h-[640px]">
         <motion.div
@@ -80,7 +76,7 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.6 }}
           >
-            <img src={esp.image} alt="" className="size-14 rounded-lg bg-card" />
+            <img src={esp.image} alt="" className="size-14 rounded-lg bg-card object-cover" />
             <Link to={`/product/${esp.slug}`} className="leading-tight">
               <span className="block text-sm font-semibold">ESP32 DevKit V1 · 30-pin</span>
               <span className="font-display text-xs text-cyan">{formatINR(esp.price)} · sample price</span>

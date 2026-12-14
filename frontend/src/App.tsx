@@ -12,6 +12,7 @@ const Wishlist = lazy(() => import('./pages/Wishlist'))
 const Cart = lazy(() => import('./pages/Cart'))
 const InfoPage = lazy(() => import('./pages/InfoPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Credits = lazy(() => import('./pages/Credits'))
 
 function PageFallback() {
   return (
@@ -54,6 +55,7 @@ export default function App() {
               <Route path="product/:slug" element={<ProductDetail />} />
               <Route path="wishlist" element={<Wishlist />} />
               <Route path="cart" element={<Cart />} />
+              <Route path="credits" element={<Credits />} />
               {later.map(([path, title, phase, text]) => (
                 <Route key={path} path={path.slice(1)} element={<InfoPage title={title} phase={phase} text={text} />} />
               ))}

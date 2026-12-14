@@ -288,7 +288,7 @@ export default function Catalog({ mode }: { mode: CatalogMode }) {
                 return (
                   <li key={p.id}>
                     <Link to={`/product/${p.slug}`} className="flex items-center gap-4 p-4 transition hover:bg-card-hover">
-                      <img src={p.image} alt="" loading="lazy" className="size-20 shrink-0 rounded-xl bg-elevated object-contain" />
+                      <img src={p.image} alt="" loading="lazy" className="size-20 shrink-0 rounded-xl bg-elevated object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="font-display text-xs text-fg-3">{p.sku}</p>
                         <p className="truncate font-display text-lg font-medium">{p.name}</p>

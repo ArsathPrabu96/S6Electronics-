@@ -66,8 +66,8 @@ export function CartDrawer() {
                   <AnimatePresence initial={false}>
                     {lines.map(({ product, quantity }) => (
                       <motion.li key={product.id} layout exit={{ opacity: 0, x: 40 }} className="flex gap-4 py-4">
-                        <Link to={`/product/${product.slug}`} onClick={() => setCartOpen(false)} className="grid size-20 shrink-0 place-items-center rounded-xl bg-card">
-                          <img src={product.image} alt="" className="size-16" />
+                        <Link to={`/product/${product.slug}`} onClick={() => setCartOpen(false)} className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-card">
+                          <img src={product.image} alt="" className="size-full rounded-xl object-cover" />
                         </Link>
                         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                           <p className="line-clamp-2 text-sm font-medium">{product.name}</p>

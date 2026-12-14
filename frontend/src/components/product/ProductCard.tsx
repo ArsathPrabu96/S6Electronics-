@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Heart, ShoppingCart } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { discountPercent, formatINR } from '../../lib/format'
+import { discountPercent, formatINR, isPhoto } from '../../lib/format'
 import { useShop } from '../../store/ShopContext'
 import type { Product } from '../../types'
 import { Badge, StockBadge } from '../ui/Badge'
@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <Link
         to={`/product/${product.slug}`}
-        className="relative block aspect-[302/236] bg-[radial-gradient(circle_at_50%_50%,#17294a_0%,#121a26_75%)]"
+        className="relative block aspect-[302/236] overflow-hidden bg-[radial-gradient(circle_at_50%_50%,#17294a_0%,#121a26_75%)]"
         aria-label={product.name}
       >
         <img
@@ -31,8 +31,13 @@ export function ProductCard({ product }: { product: Product }) {
           loading="lazy"
           width={240}
           height={240}
-          className="absolute inset-0 m-auto h-[84%] w-auto object-contain transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105"
+          className={
+            isPhoto(product.image)
+              ? 'absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105'
+              : 'absolute inset-0 m-auto h-[84%] w-auto object-contain transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105'
+          }
         />
+        {isPhoto(product.image) && <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/70 via-transparent to-base/30" aria-hidden />}
       </Link>
       <div className="absolute left-3.5 top-3.5 flex gap-1.5">
         {product.isBestseller ? <Badge tone="best">BESTSELLER</Badge> : product.isNew ? <Badge tone="new">NEW</Badge> : off > 0 && <Badge tone="sale">-{off}%</Badge>}

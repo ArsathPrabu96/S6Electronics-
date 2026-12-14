@@ -60,7 +60,7 @@ export function SearchBox({ className = '', autoFocus = false, onDone }: { class
                 onClick={onDone}
                 className="flex items-center gap-3 px-3 py-2.5 hover:bg-card"
               >
-                <img src={p.image} alt="" className="size-10 rounded-md bg-card object-contain" />
+                <img src={p.image} alt="" className="size-10 rounded-md bg-card object-cover" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm">{p.name}</span>
                   <span className="font-display text-[11px] text-fg-3">{p.sku}</span>

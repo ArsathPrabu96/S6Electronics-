@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { isPhoto } from '../../lib/format'
 import type { Category } from '../../types'
 
 export function CategoryCard({ category }: { category: Category }) {
@@ -15,7 +16,7 @@ export function CategoryCard({ category }: { category: Category }) {
           loading="lazy"
           width={132}
           height={132}
-          className="h-full w-auto transition-transform duration-500 group-hover:scale-110"
+          className={`transition-transform duration-500 group-hover:scale-110 ${isPhoto(category.image) ? 'absolute inset-0 size-full object-cover' : 'h-full w-auto'}`}
         />
       </div>
       <h3 className="font-display text-sm font-medium tracking-tight sm:text-lg">{category.name}</h3>

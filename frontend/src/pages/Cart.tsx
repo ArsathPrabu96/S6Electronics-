@@ -32,8 +32,8 @@ export default function Cart() {
         <ul className="divide-y divide-line rounded-2xl border border-line bg-card">
           {lines.map(({ product, quantity }) => (
             <li key={product.id} className="flex gap-4 p-4 sm:p-5">
-              <Link to={`/product/${product.slug}`} className="grid size-24 shrink-0 place-items-center rounded-xl bg-elevated">
-                <img src={product.image} alt="" className="size-20" />
+              <Link to={`/product/${product.slug}`} className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-elevated">
+                <img src={product.image} alt="" className="size-full object-cover" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <Link to={`/product/${product.slug}`} className="line-clamp-2 font-medium hover:text-cyan">{product.name}</Link>
