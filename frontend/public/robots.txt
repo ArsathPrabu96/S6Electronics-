@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+
+# Replace with the production domain before launch
+Sitemap: https://www.example.com/sitemap.xml
