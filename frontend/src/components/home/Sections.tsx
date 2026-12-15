@@ -7,6 +7,7 @@ import { ProductArt, ProductVisual } from "@/components/product/ProductArt";
 import { Badge, Skeleton } from "@/components/ui/misc";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { Photo } from "@/components/product/Photo";
 
 const CATEGORY_ART: Record<string, string> = {
   microcontrollers: "board-esp8266",
@@ -69,12 +70,12 @@ export function CategoryCard({ c, size = "sm" }: { c: Category; size?: "lg" | "m
     <Link to={`/category/${c.slug}`} className={cn("tile group flex flex-1 p-2", wide ? "flex-row items-center" : "flex-col")}>
       <div className={cn("well relative overflow-hidden", wide ? "aspect-square w-[42%] shrink-0" : size === "lg" ? "aspect-[16/10] lg:aspect-auto lg:min-h-[220px] lg:flex-1" : "aspect-[16/10] lg:aspect-auto lg:min-h-[150px] lg:flex-1")}>
         {categoryPhoto(c.slug) ? (
-          <img
+          <Photo
             src={categoryPhoto(c.slug)!}
             alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
+            sizes={size === "lg" ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 320px, 50vw"}
+            className="absolute inset-0"
+            imgClassName="object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
           />
         ) : (
           <ProductArt kind={categoryArt(c.slug)} className="size-full transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.06]" title={c.name} />
@@ -251,7 +252,7 @@ export function ProductBento({ products, label }: { products: Product[] | null; 
 export function OfferBento({ products, note }: { products: Product[] | null; note?: string }) {
   return (
     <div className="bento">
-      <div className="tile col-span-12 flex flex-col justify-between bg-gradient-to-b from-[#0d2a5c] to-card p-6 md:p-8 lg:col-span-4 lg:row-span-2">
+      <div className="tile col-span-12 flex flex-col justify-between bg-gradient-to-b from-[#3d2e0f] to-card p-6 md:p-8 lg:col-span-4 lg:row-span-2">
         <div>
           <Badge tone="accent">Maker deal</Badge>
           <h3 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.02em] md:text-4xl">Up to 40% off sensors and modules</h3>

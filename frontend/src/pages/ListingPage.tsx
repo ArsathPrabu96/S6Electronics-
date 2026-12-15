@@ -35,7 +35,7 @@ const META: Record<Exclude<Mode, "category">, { title: string; sub: string; seo:
   shop: { title: "Shop all products", sub: "Every board, sensor, module and tool in the SYN6 catalogue.", seo: "Shop electronics components online in India", defaultSort: "relevance" },
   search: { title: "Search results", sub: "", seo: "Search", defaultSort: "relevance" },
   new: { title: "New arrivals", sub: "The latest additions to the catalogue.", seo: "New arrivals: latest electronics components", defaultSort: "newest" },
-  best: { title: "Best sellers", sub: "The parts makers order most. Ranked by our team until live sales data is available.", seo: "Best selling Arduino, ESP32 and sensor parts", defaultSort: "best_selling" },
+  best: { title: "Staff picks", sub: "Parts our team reaches for first. Once orders come in, parts that sell more move up.", seo: "Staff picks: Arduino, ESP32 and sensor parts", defaultSort: "best_selling" },
   offers: { title: "Special offers", sub: "Parts at 25% or more below MRP. Sample prices in this preview.", seo: "Electronics deals and discounts", defaultSort: "price_asc" },
 };
 

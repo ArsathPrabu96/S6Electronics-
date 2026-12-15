@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Seo } from "@/components/seo/Seo";
 import { Reviews } from "@/components/product/Reviews";
 import { cn } from "@/lib/utils";
+import { Photo } from "@/components/product/Photo";
 import NotFoundPage from "./NotFoundPage";
 import { usePhotoCredit } from "@/lib/photoCredits";
 
@@ -56,9 +57,17 @@ export default function ProductPage() {
     ? p.images.map((img, i) => ({ id: String(i), label: img.alt || `Photo ${i + 1}` }))
     : VIEWS.map((v) => ({ id: v.v as string, label: v.label }));
   const shot = shots.some((s) => s.id === view) ? view : shots[0].id;
-  const renderShot = (id: string, className: string) =>
+  const renderShot = (id: string, className: string, sizes = "(min-width: 1024px) 650px, 100vw", wrap = "size-full") =>
     p.images.length ? (
-      <img src={p.images[Number(id)].url} alt={p.images[Number(id)].alt || p.name} decoding="async" className={cn(className, "object-contain bg-white")} />
+      <Photo
+        src={p.images[Number(id)].url}
+        alt={p.images[Number(id)].alt || p.name}
+        light
+        eager
+        sizes={sizes}
+        className={wrap}
+        imgClassName={cn(className, "object-contain")}
+      />
     ) : (
       <ProductVisual product={p} view={id as (typeof VIEWS)[number]["v"]} className={className} />
     );
@@ -92,7 +101,7 @@ export default function ProductPage() {
     brand: { "@type": "Brand", name: p.brand.name },
     description: p.short_description,
     category: p.category.name,
-    image: p.images.length ? p.images.map((i) => origin + i.url) : [`${origin}/og-image.svg`],
+    image: p.images.length ? p.images.map((i) => origin + i.url) : [`${origin}/og-image.png`],
     offers: {
       "@type": "Offer",
       url: `${origin}/product/${p.slug}`,
@@ -108,7 +117,7 @@ export default function ProductPage() {
 
   return (
     <div className="container-x py-8 md:py-10">
-      <Seo title={`${p.name}: buy online in India`} description={`${p.short_description} SKU ${p.sku}. ${p.category.name} at SYN6 Electronics.`} type="product" jsonLd={jsonLd} />
+      <Seo title={`${p.name}: buy online in India`} description={`${p.short_description} SKU ${p.sku}. ${p.category.name} at SYN6 Electronics.`} type="product" image={p.images[0]?.url} jsonLd={jsonLd} />
       <Breadcrumbs
         items={[
           { label: "Home", to: "/" },
@@ -153,7 +162,7 @@ export default function ProductPage() {
                   onClick={() => setView(s.id)}
                   className={cn("card aspect-[4/3] overflow-hidden bg-bg-2 transition-colors", shot === s.id ? "border-accent" : "hover:border-muted/50")}
                 >
-                  {renderShot(s.id, "size-full object-contain p-2")}
+                  {renderShot(s.id, "size-full object-contain p-2", "120px")}
                 </button>
               ))}
             </div>
@@ -400,7 +409,7 @@ export default function ProductPage() {
                 <X className="size-7" />
               </button>
               <div className="card bg-bg-2">
-                {renderShot(shot, "aspect-[4/3] w-full object-contain p-6")}
+                {renderShot(shot, "aspect-[4/3] w-full object-contain p-6", "(min-width: 900px) 900px, 100vw", "w-full")}
               </div>
             </motion.div>
           </motion.div>

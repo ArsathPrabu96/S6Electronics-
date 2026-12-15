@@ -15,7 +15,7 @@ from app.schemas import ContactIn, NewsletterIn
 router = APIRouter(tags=["public"])
 
 STATIC_PATHS = [
-    "/", "/shop", "/categories", "/new-arrivals", "/best-sellers", "/offers", "/about", "/contact", "/faq",
+    "/", "/shop", "/categories", "/new-arrivals", "/staff-picks", "/offers", "/about", "/contact", "/faq",
     "/shipping-policy", "/returns", "/privacy", "/terms",
 ]
 

@@ -91,7 +91,29 @@ function FloatingPart({ p, mx, my, still }: { p: Part; mx: MotionValue<number>; 
   );
 }
 
-export function AuthShell({ title, sub, children, footer }: { title: string; sub: string; children: ReactNode; footer?: ReactNode }) {
+const GOO_COLOR = { idle: "#d4af37", success: "#22c55e", error: "#f0525f" } as const;
+const BLOBS: { cls: string; delay: number }[] = [
+  { cls: "left-0 top-[22%] h-24 w-12", delay: 0 },
+  { cls: "right-0 top-[10%] h-16 w-14", delay: -3 },
+  { cls: "right-1 bottom-[24%] h-28 w-12", delay: -6 },
+  { cls: "left-1 bottom-[10%] h-14 w-16", delay: -1.5 },
+  { cls: "left-[38%] bottom-0 h-12 w-24", delay: -4.5 },
+  { cls: "left-[60%] top-0 h-10 w-20", delay: -7.5 },
+];
+
+export function AuthShell({
+  title,
+  sub,
+  children,
+  footer,
+  status = "idle",
+}: {
+  title: string;
+  sub: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  status?: "idle" | "success" | "error";
+}) {
   const reduce = !!useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -165,8 +187,24 @@ export function AuthShell({ title, sub, children, footer }: { title: string; sub
               </p>
             </div>
           </motion.div>
-          {/* reflection pool under the card */}
-          <div className="pointer-events-none absolute -bottom-10 left-1/2 h-16 w-4/5 -translate-x-1/2 rounded-[50%] bg-primary/25 blur-3xl" aria-hidden />
+          {/* liquid pool: gooey blobs that merge around the card; colour follows the form status */}
+          <svg width="0" height="0" className="absolute" aria-hidden>
+            <filter id="auth-goo">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b" />
+              <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+            </filter>
+          </svg>
+          <div
+            className="goo-pool pointer-events-none absolute -inset-6 -z-10 opacity-45"
+            style={{ "--goo": GOO_COLOR[status] } as React.CSSProperties}
+            aria-hidden
+          >
+            <div className="absolute inset-6 rounded-[28px] bg-[var(--goo)] transition-colors duration-500" />
+            {BLOBS.map((b, i) => (
+              <span key={i} className={`goo-blob ${b.cls}`} style={{ animationDelay: `${b.delay}s`, animationPlayState: reduce ? "paused" : undefined }} />
+            ))}
+          </div>
+          <div className="pointer-events-none absolute -bottom-10 left-1/2 h-16 w-4/5 -translate-x-1/2 rounded-[50%] blur-3xl transition-colors duration-500" style={{ background: GOO_COLOR[status], opacity: 0.25 }} aria-hidden />
         </div>
       </div>
     </div>

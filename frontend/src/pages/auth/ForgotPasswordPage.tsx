@@ -5,6 +5,7 @@ import { Field } from "@/pages/content/ContactPage";
 import { api, ApiError } from "@/services/api";
 import { EMAIL_RE } from "@/lib/utils";
 import { AuthShell } from "./AuthShell";
+import { LiquidInput } from "@/components/auth/LiquidField";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -47,7 +48,7 @@ export default function ForgotPasswordPage() {
       ) : (
         <form onSubmit={submit} noValidate className="space-y-5">
           <Field id="f-email" label="Email" error={err ?? undefined}>
-            <input id="f-email" type="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoFocus aria-invalid={!!err} />
+            <LiquidInput id="f-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} tone={err && !EMAIL_RE.test(email) ? "error" : EMAIL_RE.test(email) ? "valid" : "idle"} autoComplete="email" autoFocus aria-invalid={!!err} />
           </Field>
           <Button size="lg" className="w-full" loading={busy}>
             Send reset link

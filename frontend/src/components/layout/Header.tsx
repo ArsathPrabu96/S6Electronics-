@@ -24,7 +24,7 @@ const NAV = [
   { to: "/shop", label: "Shop" },
   { to: "/categories", label: "Categories", mega: true },
   { to: "/new-arrivals", label: "New Arrivals" },
-  { to: "/best-sellers", label: "Best Sellers" },
+  { to: "/staff-picks", label: "Staff Picks" },
   { to: "/offers", label: "Offers" },
   { to: "/about", label: "About" },
 ];
