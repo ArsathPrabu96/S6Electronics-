@@ -11,7 +11,7 @@ const COLS = [
       ["All products", "/shop"],
       ["Categories", "/categories"],
       ["New arrivals", "/new-arrivals"],
-      ["Best sellers", "/best-sellers"],
+      ["Staff picks", "/staff-picks"],
       ["Offers", "/offers"],
     ],
   },

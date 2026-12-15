@@ -214,5 +214,45 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:LM2596_buck_converter_module,_MP1584_buck_converter_module,_and_SDB628_boost_converter_module.jpg"
+  },
+  {
+    "file": "oled.jpg",
+    "title": "MicroSD card connected to Arduino nano with OLED display.jpg (cropped to the OLED module)",
+    "author": "Turbospok",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MicroSD_card_connected_to_Arduino_nano_with_OLED_display.jpg"
+  },
+  {
+    "file": "breadboard-830.jpg",
+    "title": "BREB-02 (14335226011).jpg",
+    "author": "oomlout",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BREB-02_(14335226011).jpg"
+  },
+  {
+    "file": "soldering-iron.jpg",
+    "title": "Temperature-Controlled Soldering-Iron 93039-480x360 (4904992864).jpg",
+    "author": "Emilian Robert Vicol from Com. Balanesti, Romania",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temperature-Controlled_Soldering-Iron_93039-480x360_(4904992864).jpg"
+  },
+  {
+    "file": "usb-c-cable.jpg",
+    "title": "USB-C cable 2017 A.jpg",
+    "author": "Fructibus",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:USB-C_cable_2017_A.jpg"
+  },
+  {
+    "file": "mq-sensor.jpg",
+    "title": "Low cost Carbon Monoxide meter (cropped to the gas sensor module)",
+    "author": "Dilshan R Jayakody",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/54327699@N02/50003805616"
   }
 ]

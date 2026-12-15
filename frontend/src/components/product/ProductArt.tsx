@@ -5,6 +5,7 @@
  */
 import { memo, useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Photo } from "./Photo";
 
 type View = "top" | "detail" | "angle";
 
@@ -611,7 +612,7 @@ export function ProductVisual({
   const img = product.images[idx] ?? (view === "top" ? product.images[0] : undefined);
   if (img) {
     // photos are shown whole on white (most source photos have light backgrounds)
-    return <img src={img.url} alt={img.alt || product.name} loading="lazy" decoding="async" className={cn(className, "object-contain bg-white p-3")} />;
+    return <Photo src={img.url} alt={img.alt || product.name} light className="size-full" imgClassName={cn(className, "object-contain p-3")} />;
   }
   return <ProductArt kind={product.image_kind} view={view} className={className} title={product.name} />;
 }

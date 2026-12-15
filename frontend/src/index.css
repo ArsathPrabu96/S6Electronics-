@@ -265,3 +265,79 @@
   50% { translate: 0 -16px; }
 }
 .auth-float { animation: auth-float 10s ease-in-out infinite; }
+
+/* ---------- liquid inputs (sign-in / sign-up) ---------- */
+.liquid-shell {
+  --liquid: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(212,175,55,.22);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.65), 0 1px 0 rgba(255,240,200,.05);
+  transition: border-color .25s, box-shadow .25s;
+}
+.liquid-shell.is-focused {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.65), 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+.liquid-shell.is-valid { --liquid: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 65%, transparent); }
+.liquid-shell.is-valid.is-focused { box-shadow: inset 0 2px 8px rgba(0,0,0,.65), 0 0 0 3px color-mix(in srgb, var(--color-success) 25%, transparent); }
+.liquid-shell.is-error { --liquid: var(--color-danger); border-color: var(--color-danger); }
+.liquid-shell.is-error.is-focused { box-shadow: inset 0 2px 8px rgba(0,0,0,.65), 0 0 0 3px color-mix(in srgb, var(--color-danger) 25%, transparent); }
+
+.liquid {
+  position: absolute;
+  inset: 0;
+  color: var(--liquid);
+  pointer-events: none;
+  transform: translateY(calc((1 - var(--level, 0)) * (100% + 12px)));
+  transition: transform .8s cubic-bezier(.34, 1.45, .64, 1), color .45s;
+}
+.liquid-body { position: absolute; inset: 0; background: currentColor; opacity: .16; }
+.liquid-wave {
+  position: absolute;
+  left: 0;
+  top: -9px;
+  width: 200%;
+  height: 10px;
+  opacity: .16;
+  animation: liquid-wave 3.2s linear infinite;
+}
+.liquid-wave.back { top: -7px; opacity: .1; animation-duration: 5.5s; animation-direction: reverse; }
+.liquid.is-still .liquid-wave { animation: none; }
+@keyframes liquid-wave { to { transform: translateX(-50%); } }
+
+.liquid-input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: .75rem .9rem;
+  color: var(--color-fg);
+  outline: none;
+}
+.liquid-input::placeholder { color: color-mix(in srgb, var(--color-muted) 70%, transparent); }
+/* keep autofill from painting a light box over the liquid */
+.liquid-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-fg);
+  transition: background-color 9999s ease-out;
+  caret-color: var(--color-fg);
+}
+
+/* gooey liquid pool behind the sign-in card */
+.goo-pool { filter: url(#auth-goo); }
+.goo-blob {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--goo, #d4af37);
+  transition: background .6s;
+  animation: goo-drift 9s ease-in-out infinite;
+}
+@keyframes goo-drift {
+  0%, 100% { translate: 0 0; }
+  33% { translate: 26px -18px; }
+  66% { translate: -22px 16px; }
+}

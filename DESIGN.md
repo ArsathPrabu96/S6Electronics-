@@ -108,6 +108,13 @@ Dark mode only. There is no light theme.
   - 12 part illustrations float at different depths: far parts are smaller, blurred and dimmer.
   - They shift with the pointer (parallax), and the card tilts up to 7°.
   - On mobile only the 4 corner parts show.
+- **Liquid forms** (sign-in and sign-up, [LiquidField.tsx](frontend/src/components/auth/LiquidField.tsx)):
+  - **Fill level:** each field fills with gold liquid as you use it. Empty fields stay dry, a focused field rises about a third, and a filled field is full. On sign-up the password liquid level shows its strength.
+  - **Colour:** valid fields turn green with a tick that draws itself; errors turn red.
+  - **Wrong password:** the typed dots fall out of the field, it shakes and empties, and focus stays in it so you can type again.
+  - **Correct password:** both fields go green, the button becomes "Signed in. Taking you in…", and the page opens your account after 1.1 seconds with no extra click.
+  - **No checking while typing:** the password is never sent while you type. Login is rate-limited to 10 tries per 5 minutes, so checking per keystroke would lock people out.
+  - **Liquid pool:** a gooey pool around the card turns gold, red or green to match the form's state.
 - **Response**: tab pill slide, drawer open, add-to-cart confirm.
 - Nothing fades in on scroll.
 - Everything is disabled under `prefers-reduced-motion`.

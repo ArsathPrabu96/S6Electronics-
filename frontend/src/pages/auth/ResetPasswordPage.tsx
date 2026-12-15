@@ -3,8 +3,9 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/pages/content/ContactPage";
 import { api, ApiError } from "@/services/api";
-import { AuthShell, PasswordInput } from "./AuthShell";
-import { passwordProblem } from "./RegisterPage";
+import { AuthShell } from "./AuthShell";
+import { LiquidInput } from "@/components/auth/LiquidField";
+import { passwordProblem, passwordStrength } from "./RegisterPage";
 
 export default function ResetPasswordPage() {
   const [sp] = useSearchParams();
@@ -49,10 +50,10 @@ export default function ResetPasswordPage() {
       ) : (
         <form onSubmit={submit} noValidate className="space-y-5">
           <Field id="rp-1" label="New password" hint="At least 8 characters with letters and numbers.">
-            <PasswordInput id="rp-1" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
+            <LiquidInput id="rp-1" type="password" maxLength={128} value={pw} onChange={(e) => setPw(e.target.value)} level={passwordStrength(pw)} tone={pw && !passwordProblem(pw) ? "valid" : "idle"} autoComplete="new-password" />
           </Field>
           <Field id="rp-2" label="Confirm new password">
-            <PasswordInput id="rp-2" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" />
+            <LiquidInput id="rp-2" type="password" maxLength={128} value={pw2} onChange={(e) => setPw2(e.target.value)} tone={pw2 && pw2 === pw && !passwordProblem(pw) ? "valid" : "idle"} autoComplete="new-password" />
           </Field>
           {err && (
             <p className="text-sm text-danger" role="alert">

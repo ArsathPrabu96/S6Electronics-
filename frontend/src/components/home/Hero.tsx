@@ -95,8 +95,8 @@ export function HeroTile({ className }: { className?: string }) {
             <span className="block">INNOVATE.</span>
             <span className="block text-accent">CREATE.</span>
           </motion.h1>
-          <motion.p {...rise(0.3)} className="mt-6 max-w-sm text-lg text-muted">
-            Everything you need to bring your electronic ideas to life.
+          <motion.p {...rise(0.3)} className="mt-6 max-w-md text-lg text-muted">
+            ESP32 and Arduino boards, sensors, modules and tools, shipped across India with full specs on every product page.
           </motion.p>
           <motion.div {...rise(0.45)} className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full">

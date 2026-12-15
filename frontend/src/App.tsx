@@ -84,7 +84,8 @@ export function App() {
                     <Route path="product/:slug" element={<ProductPage />} />
                     <Route path="search" element={<ListingPage mode="search" />} />
                     <Route path="new-arrivals" element={<ListingPage mode="new" />} />
-                    <Route path="best-sellers" element={<ListingPage mode="best" />} />
+                    <Route path="staff-picks" element={<ListingPage mode="best" />} />
+                    <Route path="best-sellers" element={<Navigate to="/staff-picks" replace />} />
                     <Route path="offers" element={<ListingPage mode="offers" />} />
                     <Route path="cart" element={<CartPage />} />
                     <Route path="wishlist" element={<WishlistPage />} />

@@ -43,9 +43,9 @@ export default function HomePage() {
           <ProductBento products={featured.data?.items ?? null} label="Featured" />
         </section>
 
-        <section aria-label="Best sellers">
-          <BentoHeading title="Best sellers" sub="The parts makers order again and again." to="/best-sellers" />
-          <OfferBento products={best.data?.items ?? null} note="Ranked by our team until live sales data is available." />
+        <section aria-label="Staff picks">
+          <BentoHeading title="Staff picks" sub="Parts our team reaches for first on the bench." to="/staff-picks" />
+          <OfferBento products={best.data?.items ?? null} note="Picked by our team. Parts that sell more move up as orders come in." />
         </section>
 
         <section aria-label="New arrivals">

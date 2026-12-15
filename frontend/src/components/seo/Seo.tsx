@@ -15,7 +15,7 @@ const SITE = "SYN6 Electronics";
  * Per-page metadata. React 19 hoists <title>, <meta> and <link> rendered anywhere
  * in the tree into <head>, so no helmet library is needed.
  */
-export function Seo({ title, description, image = "/og-image.svg", type = "website", noindex, jsonLd }: SeoProps) {
+export function Seo({ title, description, image = "/og-image.png", type = "website", noindex, jsonLd }: SeoProps) {
   const { pathname } = useLocation();
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const canonical = origin + pathname;

@@ -20,7 +20,7 @@ export default function CreditsPage() {
       <div className="not-prose mt-6 grid gap-3 sm:grid-cols-2">
         {credits?.map((c) => (
           <figure key={c.file} className="tile flex gap-3 p-2">
-            <img src={`/images/products/${c.file}`} alt="" loading="lazy" className="size-20 shrink-0 rounded-[var(--radius-inner)] object-cover" />
+            <img src={`/images/products/thumb/${c.file}`} alt="" loading="lazy" className="size-20 shrink-0 rounded-[var(--radius-inner)] object-cover" />
             <figcaption className="min-w-0 py-1 text-sm">
               <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="line-clamp-2 font-medium text-fg hover:text-accent">
                 {c.title}
