@@ -36,7 +36,7 @@ export function Reviews({ slug }: { slug: string }) {
       {open && <ReviewForm slug={slug} onDone={() => { setOpen(false); setReload((r) => r + 1); }} />}
       {error || !data || data.length === 0 ? (
         <div className="card flex items-center gap-4 p-6 text-sm text-muted">
-          <MessageSquare className="size-5 text-cyan" aria-hidden />
+          <MessageSquare className="size-5 text-accent" aria-hidden />
           No reviews yet. Reviews appear here once customers who bought this part share their experience.
         </div>
       ) : (

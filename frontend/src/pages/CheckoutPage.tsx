@@ -153,7 +153,7 @@ export default function CheckoutPage() {
             <h2 className="font-display text-lg font-semibold">Contact</h2>
             {!user && (
               <p className="mt-1 text-sm text-muted">
-                Checking out as a guest. <Link to="/login?next=/checkout" className="text-cyan hover:underline">Sign in</Link> to save addresses and see orders in your account.
+                Checking out as a guest. <Link to="/login?next=/checkout" className="text-accent hover:underline">Sign in</Link> to save addresses and see orders in your account.
               </p>
             )}
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -173,7 +173,7 @@ export default function CheckoutPage() {
                 {saved.map((a) => (
                   <label key={a.id} className={cn("card cursor-pointer p-4 transition-colors", chosen === a.id ? "border-primary bg-primary/5" : "hover:border-muted/50")}>
                     <input type="radio" name="addr" className="sr-only" checked={chosen === a.id} onChange={() => setChosen(a.id!)} disabled={!!pending} />
-                    <span className="mb-1 block text-xs font-medium text-cyan">{a.label}</span>
+                    <span className="mb-1 block text-xs font-medium text-accent">{a.label}</span>
                     <AddressText a={a} />
                   </label>
                 ))}
@@ -190,7 +190,7 @@ export default function CheckoutPage() {
                 </fieldset>
                 {user && (
                   <label className="mt-4 flex items-center gap-2 text-sm text-muted">
-                    <input type="checkbox" checked={saveAddr} onChange={(e) => setSaveAddr(e.target.checked)} className="accent-[#1677FF]" />
+                    <input type="checkbox" checked={saveAddr} onChange={(e) => setSaveAddr(e.target.checked)} className="accent-[#D4AF37]" />
                     Save this address to my account
                   </label>
                 )}
@@ -201,7 +201,7 @@ export default function CheckoutPage() {
           <section className="card p-5 md:p-6">
             <h2 className="font-display text-lg font-semibold">Payment</h2>
             <div className="mt-4 flex items-start gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
-              <CreditCard className="mt-0.5 size-5 text-cyan" aria-hidden />
+              <CreditCard className="mt-0.5 size-5 text-accent" aria-hidden />
               <div className="text-sm">
                 <p className="font-medium">Pay online with Razorpay</p>
                 <p className="mt-1 text-muted">UPI, debit and credit cards, net banking and wallets. Your payment details go directly to Razorpay. SYN6 never sees or stores them.</p>

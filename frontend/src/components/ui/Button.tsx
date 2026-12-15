@@ -11,10 +11,10 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-primary text-white hover:bg-primary-600 shadow-[0_0_0_1px_rgba(22,119,255,.5),0_8px_24px_-8px_rgba(22,119,255,.6)] hover:shadow-[0_0_0_1px_rgba(0,217,255,.6),0_10px_30px_-8px_rgba(0,217,255,.45)]",
-        outline: "border border-line bg-transparent text-fg hover:border-cyan/60 hover:text-cyan",
+          "btn-gloss bg-primary bg-[linear-gradient(180deg,#f6dc86_0%,#d4af37_55%,#b48c22_100%)] text-bg font-semibold hover:brightness-110 shadow-[inset_0_-2px_0_rgba(0,0,0,.25),0_0_0_1px_rgba(212,175,55,.5),0_8px_24px_-8px_rgba(212,175,55,.6)] hover:shadow-[0_0_0_1px_rgba(247,215,116,.6),0_10px_30px_-8px_rgba(247,215,116,.45)]",
+        outline: "border border-line bg-transparent text-fg hover:border-accent/60 hover:text-accent",
         ghost: "text-muted hover:text-fg hover:bg-white/5",
-        subtle: "bg-card-2 text-fg hover:bg-[#1c2840] border border-line",
+        subtle: "bg-card-2 text-fg hover:bg-[#2a2318] border border-line",
         danger: "bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25",
       },
       size: {

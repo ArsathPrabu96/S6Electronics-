@@ -21,7 +21,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const icon = { success: CheckCircle2, error: AlertTriangle, info: Info };
-  const tone = { success: "text-success", error: "text-danger", info: "text-cyan" };
+  const tone = { success: "text-success", error: "text-danger", info: "text-accent" };
 
   return (
     <ToastCtx.Provider value={push}>

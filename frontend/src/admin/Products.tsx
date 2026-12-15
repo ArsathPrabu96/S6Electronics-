@@ -370,7 +370,7 @@ function ProductEditor({ product, onSaved }: { product: AdminProduct | null; onS
             <p className="text-xs text-muted">JPEG, PNG or WebP, up to 5 MB, 8 photos max. Use your own photos or ones you have permission to use.</p>
             <div className="flex flex-wrap items-center gap-3 text-sm">
               {current.datasheet_url ? (
-                <a href={current.datasheet_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-primary hover:text-cyan">
+                <a href={current.datasheet_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-primary hover:text-accent">
                   <FileText className="size-4" aria-hidden /> Current datasheet
                 </a>
               ) : (
@@ -432,7 +432,7 @@ function RowEditor<T extends Record<string, string>>({
           </div>
         ))}
       </div>
-      <button type="button" onClick={() => onChange([...rows, { ...blankRow }])} className="mt-3 flex items-center gap-1 text-sm text-primary hover:text-cyan">
+      <button type="button" onClick={() => onChange([...rows, { ...blankRow }])} className="mt-3 flex items-center gap-1 text-sm text-primary hover:text-accent">
         <Plus className="size-4" aria-hidden /> Add row
       </button>
     </fieldset>

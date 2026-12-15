@@ -155,7 +155,7 @@ export function Modal({ open, title, onClose, children, wide }: { open: boolean;
 export function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex items-center gap-2 text-sm">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="accent-[#1677FF]" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="accent-[#D4AF37]" />
       {label}
     </label>
   );

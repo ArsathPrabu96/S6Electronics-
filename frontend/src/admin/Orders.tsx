@@ -57,7 +57,7 @@ export default function Orders() {
         {data?.items.map((o) => (
           <tr key={o.order_number} className="hover:bg-white/[0.02]">
             <td>
-              <Link to={`/admin/orders/${o.order_number}`} className="font-mono text-primary hover:text-cyan">
+              <Link to={`/admin/orders/${o.order_number}`} className="font-mono text-primary hover:text-accent">
                 {o.order_number}
               </Link>
               {o.stock_issue && (

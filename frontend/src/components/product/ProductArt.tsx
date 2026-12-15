@@ -4,6 +4,7 @@
  * part (no third-party imagery). View "detail" zooms into the board.
  */
 import { memo, useId, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type View = "top" | "detail" | "angle";
 
@@ -576,7 +577,7 @@ const drawings: Record<string, () => ReactNode> = {
   ),
 };
 
-function ProductArtBase({ kind, view = "top", className, title }: { kind: string; view?: View; className?: string; title?: string }) {
+function ProductArtBase({ kind, view = "top", className, title, bare }: { kind: string; view?: View; className?: string; title?: string; bare?: boolean }) {
   const draw = drawings[kind] ?? drawings["board-esp32"];
   const transform =
     view === "detail" ? "translate(-200 -150) scale(2)" : view === "angle" ? "translate(30 20) skewX(-8) scale(0.85)" : undefined;
@@ -585,11 +586,11 @@ function ProductArtBase({ kind, view = "top", className, title }: { kind: string
     <svg viewBox="0 0 400 300" className={className} role="img" aria-label={title ?? "Product illustration"}>
       <defs>
         <radialGradient id={gid} cx="50%" cy="45%" r="65%">
-          <stop offset="0" stopColor="#1677FF" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#1677FF" stopOpacity="0" />
+          <stop offset="0" stopColor="#D4AF37" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#D4AF37" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="400" height="300" fill={`url(#${gid})`} />
+      {!bare && <rect width="400" height="300" fill={`url(#${gid})`} />}
       <g transform={transform}>{draw()}</g>
     </svg>
   );
@@ -609,7 +610,8 @@ export function ProductVisual({
   const idx = view === "top" ? 0 : view === "angle" ? 1 : 2;
   const img = product.images[idx] ?? (view === "top" ? product.images[0] : undefined);
   if (img) {
-    return <img src={img.url} alt={img.alt || product.name} loading="lazy" decoding="async" className={className} />;
+    // photos are shown whole on white (most source photos have light backgrounds)
+    return <img src={img.url} alt={img.alt || product.name} loading="lazy" decoding="async" className={cn(className, "object-contain bg-white p-3")} />;
   }
   return <ProductArt kind={product.image_kind} view={view} className={className} title={product.name} />;
 }

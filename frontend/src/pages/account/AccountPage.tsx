@@ -73,7 +73,7 @@ function Profile() {
         <input id="p-email" className="field opacity-70" value={user?.email ?? ""} disabled />
       </Field>
       <label className="flex items-center gap-2 text-sm text-muted">
-        <input type="checkbox" checked={f.marketing_opt_in} onChange={(e) => setF({ ...f, marketing_opt_in: e.target.checked })} className="accent-[#1677FF]" />
+        <input type="checkbox" checked={f.marketing_opt_in} onChange={(e) => setF({ ...f, marketing_opt_in: e.target.checked })} className="accent-[#D4AF37]" />
         Email me about new arrivals and offers
       </label>
       {errors.form && <p className="text-sm text-danger" role="alert">{errors.form}</p>}
@@ -148,7 +148,7 @@ function Addresses() {
         <h2 className="mb-5 font-display text-lg font-semibold">{editing.id ? "Edit address" : "Add an address"}</h2>
         <AddressFields value={editing} onChange={setEditing} errors={errors} idPrefix="ad" />
         <label className="mt-4 flex items-center gap-2 text-sm text-muted">
-          <input type="checkbox" checked={!!editing.is_default} onChange={(e) => setEditing({ ...editing, is_default: e.target.checked })} className="accent-[#1677FF]" />
+          <input type="checkbox" checked={!!editing.is_default} onChange={(e) => setEditing({ ...editing, is_default: e.target.checked })} className="accent-[#D4AF37]" />
           Use as my default address
         </label>
         {errors.form && <p className="mt-3 text-sm text-danger" role="alert">{errors.form}</p>}
@@ -183,7 +183,7 @@ function Addresses() {
           <div key={a.id} className="card flex flex-col p-5">
             <div className="mb-2 flex items-center gap-2">
               <span className="text-sm font-medium">{a.label}</span>
-              {a.is_default && <Badge tone="cyan">Default</Badge>}
+              {a.is_default && <Badge tone="accent">Default</Badge>}
             </div>
             <AddressText a={a} />
             <div className="mt-auto flex gap-4 pt-4 text-sm">

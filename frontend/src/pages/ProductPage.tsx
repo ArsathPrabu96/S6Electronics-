@@ -14,6 +14,7 @@ import { Seo } from "@/components/seo/Seo";
 import { Reviews } from "@/components/product/Reviews";
 import { cn } from "@/lib/utils";
 import NotFoundPage from "./NotFoundPage";
+import { usePhotoCredit } from "@/lib/photoCredits";
 
 const VIEWS = [
   { v: "top", label: "Top view" },
@@ -26,7 +27,7 @@ export default function ProductPage() {
   const { data: p, loading } = useAsync(() => catalog.product(slug), [slug]);
   const related = useAsync(() => catalog.related(slug), [slug]);
   const compatible = useAsync(() => (p ? catalog.productsBySlugs(p.compatible) : Promise.resolve([])), [p?.slug]);
-  const [view, setView] = useState<(typeof VIEWS)[number]["v"]>("top");
+  const [view, setView] = useState<string>("top");
   const [qty, setQty] = useState(1);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const [lightbox, setLightbox] = useState(false);
@@ -49,6 +50,18 @@ export default function ProductPage() {
     );
   }
   if (!p) return <NotFoundPage />;
+
+  // product photos when the store has them, otherwise the three illustrated views
+  const shots = p.images.length
+    ? p.images.map((img, i) => ({ id: String(i), label: img.alt || `Photo ${i + 1}` }))
+    : VIEWS.map((v) => ({ id: v.v as string, label: v.label }));
+  const shot = shots.some((s) => s.id === view) ? view : shots[0].id;
+  const renderShot = (id: string, className: string) =>
+    p.images.length ? (
+      <img src={p.images[Number(id)].url} alt={p.images[Number(id)].alt || p.name} decoding="async" className={cn(className, "object-contain bg-white")} />
+    ) : (
+      <ProductVisual product={p} view={id as (typeof VIEWS)[number]["v"]} className={className} />
+    );
 
   const oos = p.stock_status === "out_of_stock";
   const maxQty = Math.min(MAX_QTY_PER_LINE, p.stock_qty || 1);
@@ -105,9 +118,9 @@ export default function ProductPage() {
         ]}
       />
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+      <div className="mt-4 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         {/* gallery */}
-        <div className="lg:sticky lg:top-36 lg:self-start">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <div
             className="card group relative aspect-[4/3] cursor-zoom-in overflow-hidden bg-bg-2"
             onMouseMove={onMove}
@@ -123,33 +136,39 @@ export default function ProductPage() {
               className="relative size-full transition-transform duration-200"
               style={zoom ? { transform: "scale(1.9)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
             >
-              <ProductVisual product={p} view={view} className="size-full object-contain p-6" />
+              {renderShot(shot, "size-full object-contain p-6")}
             </div>
             <span className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-lg bg-bg/80 px-2.5 py-1 text-xs text-muted backdrop-blur">
               <ZoomIn className="size-3.5" aria-hidden /> Hover to zoom, click to expand
             </span>
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-3" role="tablist" aria-label="Product images">
-            {VIEWS.map((v) => (
-              <button
-                key={v.v}
-                role="tab"
-                aria-selected={view === v.v}
-                aria-label={v.label}
-                onClick={() => setView(v.v)}
-                className={cn("card aspect-[4/3] overflow-hidden bg-bg-2 transition-colors", view === v.v ? "border-cyan" : "hover:border-muted/50")}
-              >
-                <ProductVisual product={p} view={v.v} className="size-full object-contain p-2" />
-              </button>
-            ))}
-          </div>
-          {p.images.length === 0 && <p className="mt-2 text-xs text-muted">Illustration shown. Product photos will be added by the store.</p>}
+          {shots.length > 1 && (
+            <div className="mt-3 grid grid-cols-3 gap-3" role="tablist" aria-label="Product images">
+              {shots.map((s) => (
+                <button
+                  key={s.id}
+                  role="tab"
+                  aria-selected={shot === s.id}
+                  aria-label={s.label}
+                  onClick={() => setView(s.id)}
+                  className={cn("card aspect-[4/3] overflow-hidden bg-bg-2 transition-colors", shot === s.id ? "border-accent" : "hover:border-muted/50")}
+                >
+                  {renderShot(s.id, "size-full object-contain p-2")}
+                </button>
+              ))}
+            </div>
+          )}
+          {p.images.length === 0 ? (
+            <p className="mt-2 text-xs text-muted">Illustration shown. Product photos will be added by the store.</p>
+          ) : (
+            <PhotoNote url={p.images[Number(shot)]?.url} />
+          )}
         </div>
 
         {/* buy box */}
         <div>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-            <Link to={`/shop?brand=${p.brand.slug}`} className="text-cyan hover:underline">
+            <Link to={`/shop?brand=${p.brand.slug}`} className="text-accent hover:underline">
               {p.brand.name}
             </Link>
             <span aria-hidden>|</span>
@@ -165,7 +184,7 @@ export default function ProductPage() {
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Rating value={p.rating_avg} count={p.rating_count} size="md" />
             <StockBadge product={p} />
-            {p.flags.new && <span className="text-xs text-cyan">New arrival</span>}
+            {p.flags.new && <span className="text-xs text-accent">New arrival</span>}
           </div>
           <p className="mt-4 text-muted">{p.short_description}</p>
 
@@ -209,7 +228,7 @@ export default function ProductPage() {
               {keySpecs.map((k) => (
                 <div key={k.label} className="card p-3.5">
                   <dt className="flex items-center gap-1.5 text-xs text-muted">
-                    <k.icon className="size-3.5 text-cyan" aria-hidden />
+                    <k.icon className="size-3.5 text-accent" aria-hidden />
                     {k.label}
                   </dt>
                   <dd className="mt-1 text-sm font-medium">{k.value}</dd>
@@ -220,17 +239,17 @@ export default function ProductPage() {
 
           <ul className="mt-6 space-y-2.5 text-sm text-muted">
             <li className="flex gap-2.5">
-              <Truck className="size-4 shrink-0 text-cyan" aria-hidden />
+              <Truck className="size-4 shrink-0 text-accent" aria-hidden />
               Free shipping above ₹999. Delivery estimates shown at checkout.
             </li>
             <li className="flex gap-2.5">
-              <RotateCcw className="size-4 shrink-0 text-cyan" aria-hidden />
+              <RotateCcw className="size-4 shrink-0 text-accent" aria-hidden />
               <span>
-                7-day replacement for parts that arrive faulty. <Link to="/returns" className="text-cyan hover:underline">Returns policy</Link>
+                7-day replacement for parts that arrive faulty. <Link to="/returns" className="text-accent hover:underline">Returns policy</Link>
               </span>
             </li>
             <li className="flex gap-2.5">
-              <ShieldCheck className="size-4 shrink-0 text-cyan" aria-hidden />
+              <ShieldCheck className="size-4 shrink-0 text-accent" aria-hidden />
               Secure payment through Razorpay: UPI, cards, net banking.
             </li>
           </ul>
@@ -239,7 +258,7 @@ export default function ProductPage() {
 
       {/* details */}
       <section className="mt-14">
-        <div className="flex gap-1 border-b border-line" role="tablist">
+        <div className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line/70 bg-card p-1 [scrollbar-width:none]" role="tablist">
           {(
             [
               ["specs", "Technical specifications"],
@@ -252,10 +271,10 @@ export default function ProductPage() {
               role="tab"
               aria-selected={tab === k}
               onClick={() => setTab(k)}
-              className={cn("relative px-4 py-3 text-sm font-medium", tab === k ? "text-fg" : "text-muted hover:text-fg")}
+              className={cn("relative isolate shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors", tab === k ? "text-bg" : "text-muted hover:text-fg")}
             >
+              {tab === k && <motion.span layoutId="pdp-tab" className="absolute inset-0 -z-10 rounded-full bg-primary" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
               {label}
-              {tab === k && <motion.span layoutId="pdp-tab" className="absolute inset-x-0 -bottom-px h-0.5 bg-cyan" />}
             </button>
           ))}
         </div>
@@ -309,7 +328,7 @@ export default function ProductPage() {
                   <tbody>
                     {p.pinout.map((r) => (
                       <tr key={r.pin} className="border-t border-line/60">
-                        <td className="px-4 py-2.5 font-mono text-cyan">{r.pin}</td>
+                        <td className="px-4 py-2.5 font-mono text-accent">{r.pin}</td>
                         <td className="px-4 py-2.5 text-muted">{r.function}</td>
                       </tr>
                     ))}
@@ -338,7 +357,7 @@ export default function ProductPage() {
                 <ul className="mt-3 space-y-3">
                   {compatible.data.map((c) => (
                     <li key={c.slug}>
-                      <Link to={`/product/${c.slug}`} className="flex items-center gap-3 hover:text-cyan">
+                      <Link to={`/product/${c.slug}`} className="flex items-center gap-3 hover:text-accent">
                         <ProductVisual product={c} className="size-12 shrink-0 rounded-lg bg-bg-2" />
                         <span className="text-sm leading-snug">{c.name}</span>
                       </Link>
@@ -381,12 +400,30 @@ export default function ProductPage() {
                 <X className="size-7" />
               </button>
               <div className="card bg-bg-2">
-                <ProductVisual product={p} view={view} className="aspect-[4/3] w-full object-contain p-6" />
+                {renderShot(shot, "aspect-[4/3] w-full object-contain p-6")}
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function PhotoNote({ url }: { url?: string }) {
+  const credit = usePhotoCredit(url);
+  return (
+    <p className="mt-2 text-xs text-muted">
+      Representative photo: the part you receive may differ in colour or markings.
+      {credit && (
+        <>
+          {" "}Photo by{" "}
+          <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+            {credit.author}
+          </a>
+          , {credit.license}.
+        </>
+      )}
+    </p>
   );
 }

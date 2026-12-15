@@ -1,5 +1,5 @@
-import { Hero } from "@/components/home/Hero";
-import { OfferBanner, ProductRail, ShopByCategory, WhyChoose } from "@/components/home/Sections";
+import { HeroTile } from "@/components/home/Hero";
+import { BentoHeading, CategoryBento, OfferBento, ProductBento, ProductRow, ServiceTile, SpotlightTile, WhyBento } from "@/components/home/Sections";
 import { NewsletterSection } from "@/components/home/Newsletter";
 import { Seo } from "@/components/seo/Seo";
 import { useAsync } from "@/hooks/useAsync";
@@ -8,9 +8,12 @@ import { STORE } from "@/config/store";
 
 export default function HomePage() {
   const cats = useAsync(() => catalog.categories(), []);
-  const featured = useAsync(() => catalog.products({ flag: "featured", page_size: 8 }), []);
+  const config = useAsync(() => catalog.config(), []);
+  const featured = useAsync(() => catalog.products({ flag: "featured", page_size: 5 }), []);
   const best = useAsync(() => catalog.products({ sort: "best_selling", page_size: 4 }), []);
-  const fresh = useAsync(() => catalog.products({ flag: "new", sort: "newest", page_size: 4 }), []);
+  const fresh = useAsync(() => catalog.products({ flag: "new", sort: "newest", page_size: 5 }), []);
+
+  const freshItems = fresh.data?.items ?? null;
 
   return (
     <>
@@ -26,25 +29,33 @@ export default function HomePage() {
           logo: (typeof window !== "undefined" ? window.location.origin : "") + "/favicon.svg",
         }}
       />
-      <Hero />
-      <ShopByCategory categories={cats.data} />
-      <ProductRail
-        title="Featured products"
-        sub="Boards, sensors and modules we'd reach for first."
-        to="/shop"
-        products={featured.data?.items ?? null}
-      />
-      <ProductRail
-        title="Best sellers"
-        sub="The parts makers order again and again."
-        to="/best-sellers"
-        products={best.data?.items ?? null}
-        note="Ranked by our team until live sales data is available."
-      />
-      <OfferBanner />
-      <ProductRail title="New arrivals" sub="Recently added to the catalogue." to="/new-arrivals" products={fresh.data?.items ?? null} />
-      <WhyChoose />
-      <NewsletterSection />
+      <div className="container-x space-y-14 pb-6 pt-3 md:space-y-20 md:pt-4">
+        <div className="bento">
+          <HeroTile className="col-span-12 min-h-[440px] lg:col-span-8 lg:row-span-2 lg:min-h-[600px]" />
+          <SpotlightTile product={freshItems?.[0] ?? null} label="New arrival" className="col-span-12 sm:col-span-6 lg:col-span-4" />
+          <ServiceTile className="col-span-12 sm:col-span-6 lg:col-span-4" freeAbove={config.data?.shipping.free_above} />
+        </div>
+
+        <CategoryBento categories={cats.data} />
+
+        <section aria-label="Featured products">
+          <BentoHeading title="Featured products" sub="Boards, sensors and modules we'd reach for first." to="/shop" />
+          <ProductBento products={featured.data?.items ?? null} label="Featured" />
+        </section>
+
+        <section aria-label="Best sellers">
+          <BentoHeading title="Best sellers" sub="The parts makers order again and again." to="/best-sellers" />
+          <OfferBento products={best.data?.items ?? null} note="Ranked by our team until live sales data is available." />
+        </section>
+
+        <section aria-label="New arrivals">
+          <BentoHeading title="New arrivals" sub="Recently added to the catalogue." to="/new-arrivals" />
+          <ProductRow products={freshItems ? freshItems.slice(1) : null} />
+        </section>
+
+        <WhyBento />
+        <NewsletterSection />
+      </div>
     </>
   );
 }

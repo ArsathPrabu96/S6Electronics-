@@ -1,6 +1,7 @@
 import { lazy, useEffect, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
+import { SparkLayer } from "@/components/fx/SparkLayer";
 import { Layout, PageFallback } from "@/components/layout/Layout";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
@@ -34,6 +35,7 @@ const ContentPages = {
   Returns: lazy(() => import("@/pages/content/PolicyPages").then((m) => ({ default: m.ReturnsPolicy }))),
   Privacy: lazy(() => import("@/pages/content/PolicyPages").then((m) => ({ default: m.PrivacyPolicy }))),
   Terms: lazy(() => import("@/pages/content/PolicyPages").then((m) => ({ default: m.TermsPage }))),
+  Credits: lazy(() => import("@/pages/content/CreditsPage")),
 };
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 const AdminApp = lazy(() => import("@/admin/AdminApp"));
@@ -57,6 +59,7 @@ function PageViews() {
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <SparkLayer />
       <BrowserRouter>
         <ToastProvider>
           <AuthProvider>
@@ -102,6 +105,7 @@ export function App() {
                     <Route path="returns" element={<ContentPages.Returns />} />
                     <Route path="privacy" element={<ContentPages.Privacy />} />
                     <Route path="terms" element={<ContentPages.Terms />} />
+                    <Route path="credits" element={<ContentPages.Credits />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Route>
                 </Routes>

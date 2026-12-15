@@ -25,7 +25,7 @@ export default function AboutPage() {
               SYN6 Electronics is an Indian store for electronic components, microcontrollers, IoT hardware and robotics parts. We exist so that the
               part you need is easy to find, clearly documented and at your door quickly.
             </p>
-            <p className="mt-4 font-display text-cyan">Powering Ideas. Building Innovation.</p>
+            <p className="mt-4 font-display text-accent">Powering Ideas. Building Innovation.</p>
           </div>
           <div className="card pcb-grid overflow-hidden p-4">
             <ProductArt kind="board-uno" className="w-full" title="Development board" />
@@ -38,7 +38,7 @@ export default function AboutPage() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {WHO.map((w) => (
             <div key={w.title} className="card p-6">
-              <w.icon className="size-6 text-cyan" aria-hidden />
+              <w.icon className="size-6 text-accent" aria-hidden />
               <h3 className="mt-4 font-display text-lg font-semibold">{w.title}</h3>
               <p className="mt-2 text-sm text-muted">{w.body}</p>
             </div>

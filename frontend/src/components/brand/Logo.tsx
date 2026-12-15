@@ -9,8 +9,8 @@ export function LogoMark({ className }: { className?: string }) {
     <svg viewBox="0 0 40 40" className={cn("size-9", className)} aria-hidden>
       <defs>
         <linearGradient id="syn6-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#00D9FF" />
-          <stop offset="1" stopColor="#1677FF" />
+          <stop offset="0" stopColor="#F7D774" />
+          <stop offset="1" stopColor="#D4AF37" />
         </linearGradient>
       </defs>
       <path
@@ -29,7 +29,7 @@ export function LogoMark({ className }: { className?: string }) {
       ))}
       {/* trace into the core */}
       <path d="M10.5 26.5 15 22h5" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="21.5" cy="22" r="2.6" fill="#00D9FF" />
+      <circle cx="21.5" cy="22" r="2.6" fill="#F7D774" />
       <path d="M17 15.5h8.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );

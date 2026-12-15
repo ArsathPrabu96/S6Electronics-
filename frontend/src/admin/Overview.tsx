@@ -50,14 +50,14 @@ export default function Overview() {
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <Panel title="Recent orders" actions={<Link to="/admin/orders" className="text-sm text-primary hover:text-cyan">All orders</Link>}>
+        <Panel title="Recent orders" actions={<Link to="/admin/orders" className="text-sm text-primary hover:text-accent">All orders</Link>}>
           {data.recent_orders.length === 0 ? (
             <p className="text-sm text-muted">No orders yet. They'll appear here once customers check out.</p>
           ) : (
             <ul className="divide-y divide-line/60">
               {data.recent_orders.map((o) => (
                 <li key={o.order_number}>
-                  <Link to={`/admin/orders/${o.order_number}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 hover:text-cyan">
+                  <Link to={`/admin/orders/${o.order_number}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 hover:text-accent">
                     <span className="font-mono text-sm">{o.order_number}</span>
                     <StatusBadge status={o.status} />
                     <span className="min-w-0 flex-1 truncate text-sm text-muted">{o.email}</span>
@@ -83,7 +83,7 @@ export default function Overview() {
               ))}
             </ul>
           </Panel>
-          <Panel title="Low stock" actions={<Link to="/admin/inventory" className="text-sm text-primary hover:text-cyan">Inventory</Link>}>
+          <Panel title="Low stock" actions={<Link to="/admin/inventory" className="text-sm text-primary hover:text-accent">Inventory</Link>}>
             {data.low_stock.length === 0 ? (
               <p className="text-sm text-muted">Every product is above its low-stock level.</p>
             ) : (

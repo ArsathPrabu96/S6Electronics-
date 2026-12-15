@@ -47,7 +47,7 @@ export default function FaqPage() {
       <div className="mx-auto mt-6 max-w-3xl">
         <h1 className="text-3xl font-semibold md:text-4xl">Frequently asked questions</h1>
         <p className="mt-3 text-muted">
-          Can't find your answer? <Link to="/contact" className="text-cyan hover:underline">Contact us</Link>.
+          Can't find your answer? <Link to="/contact" className="text-accent hover:underline">Contact us</Link>.
         </p>
         {FAQ.map((g) => (
           <section key={g.group} className="mt-10">
@@ -59,7 +59,7 @@ export default function FaqPage() {
                   <li key={q}>
                     <button className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : q)}>
                       <span className="font-medium">{q}</span>
-                      <ChevronDown className={cn("size-4 shrink-0 text-muted transition-transform", isOpen && "rotate-180 text-cyan")} aria-hidden />
+                      <ChevronDown className={cn("size-4 shrink-0 text-muted transition-transform", isOpen && "rotate-180 text-accent")} aria-hidden />
                     </button>
                     <AnimatePresence initial={false}>
                       {isOpen && (

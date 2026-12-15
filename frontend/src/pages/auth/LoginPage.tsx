@@ -46,7 +46,7 @@ export default function LoginPage() {
       footer={
         <>
           New to SYN6?{" "}
-          <Link to={`/register${sp.get("next") ? `?next=${encodeURIComponent(sp.get("next")!)}` : ""}`} className="text-cyan hover:underline">
+          <Link to={`/register${sp.get("next") ? `?next=${encodeURIComponent(sp.get("next")!)}` : ""}`} className="text-accent hover:underline">
             Create an account
           </Link>
         </>
@@ -61,7 +61,7 @@ export default function LoginPage() {
             <label htmlFor="l-pass" className="label">
               Password
             </label>
-            <Link to="/forgot-password" className="mb-1.5 text-sm text-cyan hover:underline">
+            <Link to="/forgot-password" className="mb-1.5 text-sm text-accent hover:underline">
               Forgot password?
             </Link>
           </div>

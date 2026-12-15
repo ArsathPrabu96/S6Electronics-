@@ -52,13 +52,13 @@ export default function ContactPage() {
               { icon: MapPin, label: "Address", value: STORE.address },
             ].map((c) => (
               <li key={c.label} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-bg-2 text-cyan">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-bg-2 text-accent">
                   <c.icon className="size-5" aria-hidden />
                 </span>
                 <span>
                   <span className="block text-sm text-muted">{c.label}</span>
                   {c.href ? (
-                    <a href={c.href} className="hover:text-cyan">
+                    <a href={c.href} className="hover:text-accent">
                       {c.value}
                     </a>
                   ) : (

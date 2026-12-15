@@ -17,7 +17,7 @@ interface AnalyticsData {
 }
 
 // one series per chart: brand blue on the dark card surface (validated: contrast >= 3:1)
-const MARK = "#1677FF";
+const MARK = "#D4AF37";
 const GRID = "#263244";
 const INK = "#A0AEC0";
 
@@ -47,7 +47,7 @@ function MonthChart({ data, k, label, fmt }: { data: Month[]; k: keyof Omit<Mont
             />
             <Tooltip
               cursor={{ fill: "rgba(255,255,255,0.04)" }}
-              contentStyle={{ background: "#0D1117", border: `1px solid ${GRID}`, borderRadius: 10, fontSize: 13 }}
+              contentStyle={{ background: "#110F0B", border: `1px solid ${GRID}`, borderRadius: 10, fontSize: 13 }}
               labelStyle={{ color: "#FFFFFF", marginBottom: 2 }}
               itemStyle={{ color: INK }}
               labelFormatter={(l) => monthLabel(String(l))}

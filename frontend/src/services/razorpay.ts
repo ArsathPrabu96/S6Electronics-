@@ -62,7 +62,7 @@ export async function openRazorpay(p: RazorpayParams, description: string): Prom
       name: p.name,
       description,
       prefill: p.prefill,
-      theme: { color: "#1677FF" },
+      theme: { color: "#D4AF37" },
       handler: (data: RazorpaySuccess) => done({ kind: "success", data }),
       modal: { ondismiss: () => done(lastFailure ? { kind: "failed", reason: lastFailure } : { kind: "dismissed" }) },
     });

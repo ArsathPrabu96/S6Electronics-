@@ -20,13 +20,13 @@ const ANNOUNCEMENTS = [
 ];
 
 const NAV = [
-  { to: "/", label: "Home", end: true },
+  { to: "/", label: "Home", end: true, mobileOnly: true },
   { to: "/shop", label: "Shop" },
   { to: "/categories", label: "Categories", mega: true },
   { to: "/new-arrivals", label: "New Arrivals" },
   { to: "/best-sellers", label: "Best Sellers" },
   { to: "/offers", label: "Offers" },
-  { to: "/about", label: "About Us" },
+  { to: "/about", label: "About" },
 ];
 
 function AnnouncementBar() {
@@ -39,7 +39,7 @@ function AnnouncementBar() {
   }, [reduce]);
   const a = ANNOUNCEMENTS[i];
   return (
-    <div className="relative z-50 border-b border-line bg-bg-2 text-[0.8rem]">
+    <div className="relative z-50 text-[0.8rem]">
       <div className="container-x flex h-9 items-center justify-center overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
@@ -49,8 +49,8 @@ function AnnouncementBar() {
             exit={{ y: -14, opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <Link to={a.to} className="text-muted hover:text-cyan">
-              <span className="mr-2 inline-block size-1.5 rounded-full bg-cyan align-middle" aria-hidden />
+            <Link to={a.to} className="text-muted hover:text-accent">
+              <span className="mr-2 inline-block size-1.5 rounded-full bg-accent align-middle" aria-hidden />
               {a.text}
             </Link>
           </motion.div>
@@ -68,7 +68,7 @@ function CountBubble({ n, bump }: { n: number; bump?: number }) {
       initial={{ scale: 0.4 }}
       animate={{ scale: 1 }}
       transition={{ type: "spring", stiffness: 500, damping: 15 }}
-      className="absolute -right-1 -top-1 grid min-w-[1.15rem] place-items-center rounded-full bg-cyan px-1 text-[0.68rem] font-bold leading-[1.15rem] text-bg"
+      className="absolute -right-1 -top-1 grid min-w-[1.15rem] place-items-center rounded-full bg-accent px-1 text-[0.68rem] font-bold leading-[1.15rem] text-bg"
     >
       {n > 99 ? "99+" : n}
     </motion.span>
@@ -103,99 +103,109 @@ export function Header() {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
   }, [mobileOpen]);
 
-  const iconBtn = "relative grid size-10 place-items-center rounded-xl text-muted transition-colors hover:bg-white/5 hover:text-fg";
+  const iconBtn = "relative grid size-10 shrink-0 place-items-center rounded-xl text-muted transition-colors hover:bg-white/5 hover:text-fg";
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-primary focus:text-bg focus:px-4 focus:py-2">
         Skip to content
       </a>
       <AnnouncementBar />
-      <header className={cn("sticky top-0 z-40 transition-[background,box-shadow] duration-300", scrolled ? "glass border-x-0 border-t-0 shadow-lg shadow-black/30" : "bg-bg")}>
-        <div className="container-x flex h-16 items-center gap-4 md:h-[72px]">
-          <button className={cn(iconBtn, "lg:hidden")} onClick={() => setMobileOpen(true)} aria-label="Open menu">
-            <Menu className="size-5" />
-          </button>
-          <Link to="/" aria-label="SYN6 Electronics home" className="shrink-0">
-            <Logo />
-          </Link>
-
-          <SearchBox className="mx-6 hidden max-w-xl flex-1 md:block" />
-
-          <div className="ml-auto flex items-center gap-1">
-            <button className={cn(iconBtn, "md:hidden")} onClick={() => setSearchOpen((s) => !s)} aria-label="Search" aria-expanded={searchOpen}>
-              <Search className="size-5" />
+      <header className="sticky top-0 z-40 pt-2 md:pt-3">
+        <div className="container-x" onMouseLeave={() => setMegaOpen(false)}>
+          <div
+            className={cn(
+              "relative flex h-14 items-center gap-2 rounded-2xl border px-2 transition-[background,border-color,box-shadow] duration-300 md:h-16 md:gap-3 md:px-3",
+              scrolled || megaOpen ? "glass shadow-[0_12px_40px_-12px_rgba(0,0,0,.7)]" : "border-line/60 bg-card/60",
+            )}
+          >
+            <button className={cn(iconBtn, "lg:hidden")} onClick={() => setMobileOpen(true)} aria-label="Open menu">
+              <Menu className="size-5" />
             </button>
-            <Link to={user ? (user.role === "admin" ? "/admin" : "/account") : "/login"} className={cn(iconBtn, "hidden sm:grid")} aria-label={user ? "My account" : "Sign in"}>
-              <User className="size-5" />
+            <Link to="/" aria-label="SYN6 Electronics home" className="shrink-0 px-1">
+              <Logo />
             </Link>
-            <Link to="/wishlist" className={iconBtn} aria-label={`Wishlist, ${wl.slugs.length} items`}>
-              <Heart className="size-5" />
-              <CountBubble n={wl.slugs.length} />
-            </Link>
-            <Link to="/cart" className={iconBtn} aria-label={`Cart, ${count} items`}>
-              <motion.span key={bump} animate={bump ? { rotate: [0, -14, 10, 0] } : undefined} transition={{ duration: 0.45 }}>
-                <ShoppingCart className="size-5" />
-              </motion.span>
-              <CountBubble n={count} bump={bump} />
-            </Link>
+
+            <nav aria-label="Primary" className="ml-2 hidden lg:block">
+              <ul className="flex items-center gap-0.5">
+                {NAV.filter((n) => !n.mobileOnly).map((n) => (
+                  <li key={n.to} onMouseEnter={() => setMegaOpen(!!n.mega)}>
+                    <NavLink
+                      to={n.to}
+                      end={n.end}
+                      onFocus={() => setMegaOpen(!!n.mega)}
+                      aria-expanded={n.mega ? megaOpen : undefined}
+                      className={({ isActive }) =>
+                        cn(
+                          "relative flex items-center gap-1 rounded-xl px-3 py-2 text-sm transition-colors",
+                          isActive ? "text-fg" : "text-muted hover:text-fg",
+                        )
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          {isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-xl bg-white/[0.06]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                          {n.label}
+                          {n.mega && <ChevronDown className={cn("size-3.5 transition-transform", megaOpen && "rotate-180")} aria-hidden />}
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <SearchBox className="ml-auto hidden w-full max-w-[17rem] md:block lg:max-w-[14rem] xl:max-w-[19rem]" />
+
+            <div className="ml-auto flex items-center gap-0.5 md:ml-0">
+              <button className={cn(iconBtn, "md:hidden")} onClick={() => setSearchOpen((s) => !s)} aria-label="Search" aria-expanded={searchOpen}>
+                <Search className="size-5" />
+              </button>
+              <Link to={user ? (user.role === "admin" ? "/admin" : "/account") : "/login"} className={cn(iconBtn, "hidden sm:grid")} aria-label={user ? "My account" : "Sign in"}>
+                <User className="size-5" />
+              </Link>
+              <Link to="/wishlist" className={iconBtn} aria-label={`Wishlist, ${wl.slugs.length} items`}>
+                <Heart className="size-5" />
+                <CountBubble n={wl.slugs.length} />
+              </Link>
+              <Link to="/cart" className={cn(iconBtn, "bg-primary text-bg hover:bg-primary-600 hover:text-bg")} aria-label={`Cart, ${count} items`}>
+                <motion.span key={bump} animate={bump ? { rotate: [0, -14, 10, 0] } : undefined} transition={{ duration: 0.45 }}>
+                  <ShoppingCart className="size-5" />
+                </motion.span>
+                <CountBubble n={count} bump={bump} />
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="container-x pb-3 md:hidden">
-              <SearchBox autoFocus onDone={() => setSearchOpen(false)} />
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <AnimatePresence>
+            {searchOpen && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="pt-2 md:hidden">
+                <SearchBox autoFocus onDone={() => setSearchOpen(false)} />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-        {/* desktop nav row */}
-        <nav aria-label="Primary" className="relative hidden border-t border-line/60 lg:block" onMouseLeave={() => setMegaOpen(false)}>
-          <ul className="container-x flex h-11 items-center gap-1">
-            {NAV.map((n) => (
-              <li key={n.to} onMouseEnter={() => setMegaOpen(!!n.mega)}>
-                <NavLink
-                  to={n.to}
-                  end={n.end}
-                  onFocus={() => setMegaOpen(!!n.mega)}
-                  className={({ isActive }) =>
-                    cn(
-                      "relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm transition-colors",
-                      isActive ? "text-fg" : "text-muted hover:text-fg",
-                    )
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      {n.label}
-                      {n.mega && <ChevronDown className="size-3.5" aria-hidden />}
-                      {isActive && <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-[5px] h-[2px] rounded bg-cyan" />}
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-            <li className="ml-auto text-xs text-muted">Shipping across India</li>
-          </ul>
+          {/* mega menu: a bento of categories */}
           <AnimatePresence>
             {megaOpen && categories && (
               <motion.div
-                initial={{ opacity: 0, y: -8 }}
+                initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
+                exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
-                className="glass absolute inset-x-0 top-full border-x-0 shadow-2xl shadow-black/50"
+                className="absolute inset-x-4 top-full hidden pt-2 md:inset-x-6 lg:block"
               >
-                <div className="container-x grid grid-cols-5 gap-x-6 gap-y-6 py-7">
+                <div className="glass grid grid-cols-5 gap-2 rounded-2xl p-2 shadow-2xl shadow-black/60">
                   {categories.map((c) => (
-                    <div key={c.slug}>
-                      <Link to={`/category/${c.slug}`} className="group mb-2 flex items-center gap-2 text-sm font-semibold hover:text-cyan">
-                        <CategoryIcon name={c.icon} className="size-4 text-cyan" />
+                    <div key={c.slug} className="rounded-xl p-3 transition-colors hover:bg-white/[0.04]">
+                      <Link to={`/category/${c.slug}`} className="mb-2 flex items-center gap-2 text-sm font-semibold hover:text-accent">
+                        <span className="grid size-7 place-items-center rounded-lg bg-primary/15 text-accent">
+                          <CategoryIcon name={c.icon} className="size-3.5" />
+                        </span>
                         {c.name}
                       </Link>
-                      <ul className="space-y-1">
-                        {c.subcategories.slice(0, 5).map((s) => (
+                      <ul className="space-y-1 pl-9">
+                        {c.subcategories.slice(0, 4).map((s) => (
                           <li key={s.slug}>
                             <Link to={`/category/${c.slug}?sub=${s.slug}`} className="text-[0.8rem] text-muted hover:text-fg">
                               {s.name}
@@ -209,7 +219,7 @@ export function Header() {
               </motion.div>
             )}
           </AnimatePresence>
-        </nav>
+        </div>
       </header>
 
       {/* mobile drawer */}
@@ -257,7 +267,7 @@ export function Header() {
                   {categories?.map((c) => (
                     <li key={c.slug}>
                       <Link to={`/category/${c.slug}`} className="flex h-full items-center gap-2 rounded-lg border border-line px-3 py-2.5 text-sm">
-                        <CategoryIcon name={c.icon} className="size-4 shrink-0 text-cyan" />
+                        <CategoryIcon name={c.icon} className="size-4 shrink-0 text-accent" />
                         {c.name}
                       </Link>
                     </li>

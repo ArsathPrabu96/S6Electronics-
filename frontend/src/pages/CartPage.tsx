@@ -79,7 +79,7 @@ export default function CartPage() {
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0">
-                        <Link to={`/product/${p.slug}`} className="line-clamp-2 font-medium hover:text-cyan">
+                        <Link to={`/product/${p.slug}`} className="line-clamp-2 font-medium hover:text-accent">
                           {p.name}
                         </Link>
                         <p className="mt-0.5 font-mono text-xs text-muted">{p.sku}</p>
@@ -141,7 +141,7 @@ export default function CartPage() {
           <div className="space-y-4 lg:sticky lg:top-36 lg:self-start">
             <div className="card p-5">
               <h2 className="flex items-center gap-2 font-display text-base font-semibold">
-                <Tag className="size-4 text-cyan" /> Coupon
+                <Tag className="size-4 text-accent" /> Coupon
               </h2>
               {cart.couponCode ? (
                 <div className={`mt-3 flex items-center justify-between rounded-lg border px-3 py-2 text-sm ${applied ? "border-success/30 bg-success/10" : "border-warn/30 bg-warn/10"}`}>
@@ -167,7 +167,7 @@ export default function CartPage() {
               {codeErr && <p className="mt-2 text-sm text-danger">{codeErr}</p>}
               {!cart.couponCode && (
                 <p className="mt-2 text-xs text-muted">
-                  Try <button className="font-mono text-cyan" onClick={() => setCode("SYN6WELCOME")}>SYN6WELCOME</button> on orders above ₹499.
+                  Try <button className="font-mono text-accent" onClick={() => setCode("SYN6WELCOME")}>SYN6WELCOME</button> on orders above ₹499.
                 </p>
               )}
             </div>
