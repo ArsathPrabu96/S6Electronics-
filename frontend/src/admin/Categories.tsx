@@ -94,7 +94,7 @@ export default function Categories() {
           {data?.map((c) => (
             <div key={c.id} className="card p-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-cyan">
+                <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-accent">
                   <CategoryIcon name={c.icon} className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">

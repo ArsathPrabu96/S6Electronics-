@@ -1,0 +1,218 @@
+[
+  {
+    "file": "breadboard.jpg",
+    "title": "400 points breadboard.jpg",
+    "author": "oomlout",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:400_points_breadboard.jpg"
+  },
+  {
+    "file": "buck.jpg",
+    "title": "LM2596 buck converter module, MP1584 buck converter module, and SDB628 boost converter module.jpg",
+    "author": "Matthew Berardi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LM2596_buck_converter_module,_MP1584_buck_converter_module,_and_SDB628_boost_converter_module.jpg"
+  },
+  {
+    "file": "components.jpg",
+    "title": "Componentes.JPG",
+    "author": "Kae",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Componentes.JPG"
+  },
+  {
+    "file": "dht22.jpg",
+    "title": "AM2302 (DHT22) digital temperature and humidity sensor module.jpg",
+    "author": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AM2302_(DHT22)_digital_temperature_and_humidity_sensor_module.jpg"
+  },
+  {
+    "file": "esp32-s3.jpg",
+    "title": "ESP32-S3 on paper.jpg",
+    "author": "VectorVoyager",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ESP32-S3_on_paper.jpg"
+  },
+  {
+    "file": "esp8266.jpg",
+    "title": "NodeMCU DevKit 1.0.jpg",
+    "author": "ArtyomSvn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NodeMCU_DevKit_1.0.jpg"
+  },
+  {
+    "file": "jumper.jpg",
+    "title": "FF Jumper Wires.jpg",
+    "author": "oomlout",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FF_Jumper_Wires.jpg"
+  },
+  {
+    "file": "kit.jpg",
+    "title": "Electronic Component.jpg",
+    "author": "Electronicspices",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electronic_Component.jpg"
+  },
+  {
+    "file": "multimeter.jpg",
+    "title": "Aneng AN870 multimeter 02.jpg",
+    "author": "Retired electrician",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aneng_AN870_multimeter_02.jpg"
+  },
+  {
+    "file": "nano.jpg",
+    "title": "Iskra Nano Pro (Arduino Nano clone) top.jpg",
+    "author": "Retired electrician",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iskra_Nano_Pro_(Arduino_Nano_clone)_top.jpg"
+  },
+  {
+    "file": "relay.jpg",
+    "title": "SRD-05VDC-SL-C 5V one-channel relay module.jpg",
+    "author": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg"
+  },
+  {
+    "file": "rfid.jpg",
+    "title": "RFID-RC522.jpg",
+    "author": "JrawX",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RFID-RC522.jpg"
+  },
+  {
+    "file": "servo.jpg",
+    "title": "Tower Pro SG90 micro servo motor.jpg",
+    "author": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg"
+  },
+  {
+    "file": "tp4056.jpg",
+    "title": "TP4056 board P1089956.jpg",
+    "author": "-stk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TP4056_board_P1089956.jpg"
+  },
+  {
+    "file": "ultrasonic.jpg",
+    "title": "SparkFun HC-SR04 Ultrasonic-Sensor 13959-01a.jpg",
+    "author": "SparkFun",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SparkFun_HC-SR04_Ultrasonic-Sensor_13959-01a.jpg"
+  },
+  {
+    "file": "uno.jpg",
+    "title": "Arduino Uno - R3.jpg",
+    "author": "SparkFun Electronics from Boulder, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg"
+  },
+  {
+    "file": "esp32-devkit.jpg",
+    "title": "ESP32 Dev Board.jpg (cropped)",
+    "author": "Edwiyanto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg"
+  },
+  {
+    "file": "mega-2560.jpg",
+    "title": "Arduino Mega 2560 (HW-888) front.jpg",
+    "author": "Goga504",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arduino_Mega_2560_(HW-888)_front.jpg"
+  },
+  {
+    "file": "pico.jpg",
+    "title": "Raspberry Pi Pico oblique.jpg",
+    "author": "Phiarc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_oblique.jpg"
+  },
+  {
+    "file": "bluepill.jpg",
+    "title": "Blue Pill.jpg",
+    "author": "Avandalen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Pill.jpg"
+  },
+  {
+    "file": "pir.jpg",
+    "title": "Módulo Sensor de Presença Pir (HW-416A - HC-SR501 - Vista Posterior).png (cropped)",
+    "author": "Luiz Augusto Souza de Mesquita",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_de_Presen%C3%A7a_Pir_(HW-416A_-_HC-SR501_-_Vista_Posterior).png"
+  },
+  {
+    "file": "l298n.jpg",
+    "title": "Módulo Driver de Motor Ponte H L298N (Vista Superior).png",
+    "author": "Luiz Augusto Souza de Mesquita",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_(Vista_Superior).png"
+  },
+  {
+    "file": "cell-18650.jpg",
+    "title": "LiIon-18650-match.jpg",
+    "author": "Lead holder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LiIon-18650-match.jpg"
+  },
+  {
+    "file": "stepper.jpg",
+    "title": "28BYJ-48 unipolar stepper motor with ULN2003 driver.jpg",
+    "author": "Kushagra Keshari",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg"
+  },
+  {
+    "file": "resistors.jpg",
+    "title": "Electronic-Axial-Lead-Resistors-Array.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.jpg"
+  },
+  {
+    "file": "dt830.jpg",
+    "title": "Yellowplastmultimeter.JPG",
+    "author": "J S Khurmi (Jon Ascton at en.wikipedia)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellowplastmultimeter.JPG"
+  },
+  {
+    "file": "lm2596.jpg",
+    "title": "LM2596 buck converter module, MP1584 buck converter module, and SDB628 boost converter module.jpg (cropped to the LM2596 module)",
+    "author": "Matthew Berardi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LM2596_buck_converter_module,_MP1584_buck_converter_module,_and_SDB628_boost_converter_module.jpg"
+  }
+]

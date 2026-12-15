@@ -46,7 +46,7 @@ export default function Customers() {
         {data?.items.map((c) => (
           <tr key={c.id}>
             <td>
-              <button onClick={() => setOpen(c.id)} className="text-left hover:text-cyan">
+              <button onClick={() => setOpen(c.id)} className="text-left hover:text-accent">
                 <span className="block font-medium">{c.name}</span>
                 <span className="text-xs text-muted">{c.email}</span>
               </button>
@@ -126,7 +126,7 @@ function Detail({ id, onChanged }: { id: number; onChanged: () => void }) {
           <ul className="divide-y divide-line/60">
             {c.orders.map((o) => (
               <li key={o.order_number}>
-                <Link to={`/admin/orders/${o.order_number}`} className="flex flex-wrap items-center gap-3 py-2 hover:text-cyan">
+                <Link to={`/admin/orders/${o.order_number}`} className="flex flex-wrap items-center gap-3 py-2 hover:text-accent">
                   <span className="font-mono">{o.order_number}</span>
                   <StatusBadge status={o.status} />
                   <span className="ml-auto tabular-nums">{inr(o.total)}</span>

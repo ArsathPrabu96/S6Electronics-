@@ -14,8 +14,8 @@ export default function CategoriesPage() {
       <h1 className="mt-5 text-3xl font-semibold md:text-4xl">All categories</h1>
       <p className="mt-2 max-w-2xl text-muted">Ten departments covering everything from a single resistor to a complete robotics kit.</p>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
-        {data ? data.map((c, i) => <CategoryCard key={c.slug} c={c} index={i} />) : Array.from({ length: 10 }).map((_, i) => <div key={i} className="skeleton aspect-[4/5]" />)}
+      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        {data ? data.map((c) => <CategoryCard key={c.slug} c={c} size="md" />) : Array.from({ length: 10 }).map((_, i) => <div key={i} className="skeleton aspect-[4/5] rounded-[var(--radius-panel)]" />)}
       </div>
 
       <section className="mt-16">
@@ -24,7 +24,7 @@ export default function CategoriesPage() {
           {data?.map((c) => (
             <div key={c.slug}>
               <h3 className="font-display text-base font-semibold">
-                <Link to={`/category/${c.slug}`} className="hover:text-cyan">
+                <Link to={`/category/${c.slug}`} className="hover:text-accent">
                   {c.name}
                 </Link>
                 <span className="ml-2 text-sm font-normal text-muted">{c.product_count} products</span>

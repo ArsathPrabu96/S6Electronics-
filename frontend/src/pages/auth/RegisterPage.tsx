@@ -54,7 +54,7 @@ export default function RegisterPage() {
       sub="Faster checkout, saved addresses and order tracking."
       footer={
         <>
-          Already have an account? <Link to="/login" className="text-cyan hover:underline">Sign in</Link>
+          Already have an account? <Link to="/login" className="text-accent hover:underline">Sign in</Link>
         </>
       }
     >

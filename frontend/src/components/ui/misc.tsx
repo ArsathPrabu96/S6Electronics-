@@ -3,11 +3,11 @@ import { ChevronRight, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
-export function Badge({ children, tone = "default", className }: { children: ReactNode; tone?: "default" | "cyan" | "blue" | "success" | "warn" | "danger"; className?: string }) {
+export function Badge({ children, tone = "default", className }: { children: ReactNode; tone?: "default" | "accent" | "primary" | "success" | "warn" | "danger"; className?: string }) {
   const tones = {
     default: "bg-white/5 text-muted border-line",
-    cyan: "bg-cyan/10 text-cyan border-cyan/30",
-    blue: "bg-primary/15 text-[#6aa8ff] border-primary/30",
+    accent: "bg-accent/10 text-accent border-accent/30",
+    primary: "bg-primary/15 text-primary border-primary/30",
     success: "bg-success/10 text-success border-success/30",
     warn: "bg-warn/10 text-warn border-warn/30",
     danger: "bg-danger/10 text-danger border-danger/30",
@@ -97,7 +97,7 @@ export function SectionHeading({ title, sub, action }: { title: string; sub?: st
 export function EmptyState({ icon, title, body, action }: { icon: ReactNode; title: string; body: string; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-14 text-center">
-      <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-line bg-bg-2 text-cyan">{icon}</div>
+      <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-line bg-bg-2 text-accent">{icon}</div>
       <h3 className="text-lg font-semibold">{title}</h3>
       <p className="mt-2 max-w-md text-sm text-muted">{body}</p>
       {action && <div className="mt-6">{action}</div>}

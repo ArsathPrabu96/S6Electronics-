@@ -15,7 +15,7 @@ export const STATUS_LABEL: Record<string, string> = {
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  const tone = status === "delivered" ? "success" : status === "cancelled" || status === "refunded" ? "danger" : status === "pending_payment" ? "warn" : "cyan";
+  const tone = status === "delivered" ? "success" : status === "cancelled" || status === "refunded" ? "danger" : status === "pending_payment" ? "warn" : "accent";
   return <Badge tone={tone}>{STATUS_LABEL[status] ?? status}</Badge>;
 }
 
@@ -51,8 +51,8 @@ export function OrderTimeline({ order }: { order: Order }) {
         const done = i <= reached;
         return (
           <li key={s.key} className="relative flex flex-col items-center text-center">
-            {i > 0 && <span className={cn("absolute right-1/2 top-5 h-0.5 w-full -translate-y-1/2", i <= reached ? "bg-cyan" : "bg-line")} aria-hidden />}
-            <span className={cn("relative z-10 grid size-10 place-items-center rounded-full border-2", done ? "border-cyan bg-cyan/15 text-cyan" : "border-line bg-bg-2 text-muted")}>
+            {i > 0 && <span className={cn("absolute right-1/2 top-5 h-0.5 w-full -translate-y-1/2", i <= reached ? "bg-accent" : "bg-line")} aria-hidden />}
+            <span className={cn("relative z-10 grid size-10 place-items-center rounded-full border-2", done ? "border-accent bg-accent/15 text-accent" : "border-line bg-bg-2 text-muted")}>
               <s.icon className="size-4" aria-hidden />
             </span>
             <span className={cn("mt-2 text-xs sm:text-sm", done ? "text-fg" : "text-muted")}>{s.label}</span>
@@ -71,7 +71,7 @@ export function OrderDetails({ order }: { order: Order }) {
         <OrderTimeline order={order} />
         {order.tracking_number && (
           <p className="mt-6 rounded-lg bg-bg-2 p-3 text-sm">
-            Shipped with <span className="font-medium">{order.carrier}</span>, tracking number <span className="font-mono text-cyan">{order.tracking_number}</span>
+            Shipped with <span className="font-medium">{order.carrier}</span>, tracking number <span className="font-mono text-accent">{order.tracking_number}</span>
           </p>
         )}
       </div>

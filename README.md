@@ -85,6 +85,6 @@ The backend tests use a throwaway database and fake Razorpay keys, and make no n
 ## What isn't set up yet
 
 - **Email.** The password-reset link is written to the API log in development. Connect an email provider before launch (see `docs/DEPLOYMENT.md`).
-- **Real product content.** You need your own photos, verified specs and datasheet PDFs. Upload them per product in Admin → Products.
+- **Real product content.** 22 of the 30 products and all ten categories use representative photos from Wikimedia Commons under free licences (credited at `/credits`, listed in `frontend/public/images/products/credits.json`). The other 8 show an illustration: IR obstacle sensor, MQ-2, OLED, NEO-6M, 830-point breadboard and soldering iron (no freely licensed photo of that exact part was found), plus the SYN6 USB cable and starter kit (own-brand, so only your own photos can show them). Before selling, upload your own photos of the actual stock, plus verified specs and datasheet PDFs, per product in Admin → Products. In the product editor, remove the representative photo once your own is uploaded.
 - **Business details.** Add your store address, GSTIN, phone, and lawyer-reviewed policy pages.
 - **Razorpay.** It hasn't been tested end to end in this environment because no keys were available.

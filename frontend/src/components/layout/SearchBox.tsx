@@ -81,8 +81,8 @@ export function SearchBox({ className, autoFocus, onDone }: { className?: string
               setActive((a) => Math.max(-1, a - 1));
             } else if (e.key === "Escape") setOpen(false);
           }}
-          placeholder="Search ESP32, sensors, SKU or model"
-          className="h-11 w-full rounded-xl border border-line bg-bg-2/80 pl-10 pr-10 text-sm text-fg placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+          placeholder="Search parts, SKU or model"
+          className="h-10 w-full rounded-xl border border-line/70 bg-bg-2/80 pl-10 pr-10 text-sm text-fg placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
           role="combobox"
           aria-expanded={open}
           aria-controls={listId}
@@ -103,14 +103,14 @@ export function SearchBox({ className, autoFocus, onDone }: { className?: string
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
-            className="glass absolute inset-x-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-xl shadow-2xl shadow-black/50"
+            className="glass absolute inset-x-0 top-[calc(100%+12px)] z-50 overflow-hidden rounded-2xl md:left-auto md:w-[26rem] shadow-2xl shadow-black/50"
           >
             {q.trim().length < 2 ? (
               <div className="p-4">
                 <p className="mb-2 text-xs text-muted">Popular searches</p>
                 <div className="flex flex-wrap gap-2">
                   {POPULAR.map((t) => (
-                    <button key={t} onClick={() => submit(t)} className="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-cyan/50 hover:text-cyan">
+                    <button key={t} onClick={() => submit(t)} className="rounded-lg border border-line px-3 py-1.5 text-sm hover:border-accent/50 hover:text-accent">
                       {t}
                     </button>
                   ))}
@@ -137,7 +137,7 @@ export function SearchBox({ className, autoFocus, onDone }: { className?: string
                   </li>
                 ))}
                 <li>
-                  <button onClick={() => submit()} className="w-full border-t border-line px-4 py-2.5 text-left text-sm text-cyan hover:bg-white/5">
+                  <button onClick={() => submit()} className="w-full border-t border-line px-4 py-2.5 text-left text-sm text-accent hover:bg-white/5">
                     See all results for “{q}”
                   </button>
                 </li>

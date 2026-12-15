@@ -36,7 +36,7 @@ export default function ResetPasswordPage() {
     <AuthShell title="Set a new password" sub="Choose a password you haven't used here before.">
       {!token ? (
         <p className="text-muted">
-          This link is missing its reset code. <Link to="/forgot-password" className="text-cyan hover:underline">Request a new link</Link>.
+          This link is missing its reset code. <Link to="/forgot-password" className="text-accent hover:underline">Request a new link</Link>.
         </p>
       ) : done ? (
         <div className="card p-6">

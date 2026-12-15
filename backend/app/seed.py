@@ -14,7 +14,7 @@ from sqlalchemy import select
 from app.core.config import BASE_DIR, get_settings
 from app.core.security import hash_password
 from app.db import SessionLocal
-from app.models import Brand, Category, Coupon, Inventory, InventoryMovement, Product, ProductSpecification, Role, User
+from app.models import Brand, Category, Coupon, Inventory, InventoryMovement, Product, ProductImage, ProductSpecification, Role, User
 from app.services.store_settings import put_setting
 
 CATALOG = Path(BASE_DIR).parent / "database" / "seed" / "catalog.json"
@@ -68,8 +68,15 @@ def run(reset: bool = False) -> None:
 
         base = datetime(2026, 11, 1, tzinfo=timezone.utc)
         created = 0
+        photos_added = 0
         for i, p in enumerate(data["products"]):
-            if db.scalar(select(Product).where(Product.slug == p["slug"])):
+            existing = db.scalar(select(Product).where(Product.slug == p["slug"]))
+            if existing:
+                # add catalogue photos to products seeded before photos existed (never replaces admin uploads)
+                if p.get("images") and not existing.images:
+                    for k, img in enumerate(p["images"]):
+                        existing.images.append(ProductImage(url=img["url"], alt=img["alt"], sort_order=k))
+                    photos_added += 1
                 continue
             prod = Product(
                 slug=p["slug"], sku=p["sku"], name=p["name"], model=p["model"],
@@ -82,6 +89,7 @@ def run(reset: bool = False) -> None:
             )
             prod.specs = [ProductSpecification(group=x["group"], label=x["label"], value=x["value"], sort_order=k) for k, x in enumerate(p["specs"])]
             prod.inventory = Inventory(quantity=p["stock"], low_stock_threshold=15)
+            prod.images = [ProductImage(url=img["url"], alt=img["alt"], sort_order=k) for k, img in enumerate(p.get("images", []))]
             db.add(prod)
             db.flush()
             db.add(InventoryMovement(product_id=prod.id, change=p["stock"], quantity_after=p["stock"], reason="seed", note="Sample stock"))
@@ -95,7 +103,7 @@ def run(reset: bool = False) -> None:
         put_setting(db, "shipping", {"flat_rate": data["shipping"]["flat_rate"], "free_above": data["shipping"]["free_above"]})
         put_setting(db, "tax", data["tax"])
         db.commit()
-        print(f"Seed complete: {created} sample products added.")
+        print(f"Seed complete: {created} sample products added, photos added to {photos_added} existing products.")
     finally:
         db.close()
 

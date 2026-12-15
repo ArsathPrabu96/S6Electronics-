@@ -124,13 +124,13 @@ function Messages() {
         <li key={m.id} className={cn("card p-5", !m.is_read && "border-primary/40")}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-medium">{m.subject}</span>
-            {!m.is_read && <Badge tone="blue">New</Badge>}
+            {!m.is_read && <Badge tone="primary">New</Badge>}
             <span className="ml-auto text-xs text-muted">{formatDate(m.created_at)}</span>
           </div>
           <p className="mt-2 whitespace-pre-line text-sm text-muted">{m.message}</p>
           <p className="mt-3 text-sm">
             {m.name},{" "}
-            <a href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="text-primary hover:text-cyan">
+            <a href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="text-primary hover:text-accent">
               {m.email}
             </a>
             {m.phone && `, ${m.phone}`}

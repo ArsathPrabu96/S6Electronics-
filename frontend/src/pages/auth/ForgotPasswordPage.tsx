@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
       title="Reset your password"
       sub="Enter your account email and we'll send a link to set a new password."
       footer={
-        <Link to="/login" className="text-cyan hover:underline">
+        <Link to="/login" className="text-accent hover:underline">
           Back to sign in
         </Link>
       }

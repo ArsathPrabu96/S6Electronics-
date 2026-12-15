@@ -43,6 +43,7 @@ const COLS = [
       ["Returns & refunds", "/returns"],
       ["Privacy policy", "/privacy"],
       ["Terms & conditions", "/terms"],
+      ["Photo credits", "/credits"],
     ],
   },
 ];
@@ -56,30 +57,30 @@ const SOCIAL = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line bg-bg-2">
-      <div className="container-x grid gap-10 py-14 lg:grid-cols-[1.3fr_2.7fr]">
-        <div className="max-w-sm">
+    <footer className="container-x mt-16 pb-4 md:mt-20">
+      <div className="bento">
+        <div className="tile col-span-12 p-6 md:p-8 lg:col-span-4">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted">
             Microcontrollers, sensors, modules and tools for engineers, students and makers across India. Powering ideas. Building innovation.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-muted">
             <li className="flex gap-2">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               {STORE.address}
             </li>
             <li className="flex gap-2">
-              <Phone className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+              <Phone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               <a href={`tel:${STORE.phone.replace(/\s/g, "")}`} className="hover:text-fg">{STORE.phone}</a>
             </li>
             <li className="flex gap-2">
-              <Mail className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+              <Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               <a href={`mailto:${STORE.email}`} className="hover:text-fg">{STORE.email}</a>
             </li>
           </ul>
           <div className="mt-5 flex gap-2">
             {SOCIAL.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`SYN6 on ${s.label}`} className="grid size-9 place-items-center rounded-lg border border-line text-muted hover:border-cyan/50 hover:text-cyan">
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`SYN6 on ${s.label}`} className="grid size-9 place-items-center rounded-full border border-line text-muted hover:border-accent/50 hover:text-accent">
                 <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
                   <path d={s.d} />
                 </svg>
@@ -88,7 +89,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        <div className="tile col-span-12 grid grid-cols-2 gap-8 p-6 sm:grid-cols-4 md:p-8 lg:col-span-8">
           {COLS.map((c) => (
             <div key={c.title}>
               <h3 className="mb-3 font-display text-sm font-semibold">{c.title}</h3>
@@ -104,11 +105,9 @@ export function Footer() {
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-md">
+        <div className="tile col-span-12 flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:px-8">
+          <div className="w-full max-w-md">
             <p className="text-sm font-medium">Get new arrivals and offers by email</p>
             <NewsletterForm compact />
           </div>

@@ -26,9 +26,9 @@ function CircuitField() {
     <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
       <defs>
         <linearGradient id="trace-pulse" x1="0" x2="1">
-          <stop offset="0" stopColor="#00D9FF" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#00D9FF" />
-          <stop offset="1" stopColor="#1677FF" stopOpacity="0" />
+          <stop offset="0" stopColor="#F7D774" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#F7D774" />
+          <stop offset="1" stopColor="#D4AF37" stopOpacity="0" />
         </linearGradient>
       </defs>
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -37,7 +37,7 @@ function CircuitField() {
             <path d={d} stroke="#263244" strokeWidth="2" />
             <motion.path
               d={d}
-              stroke="#1677FF"
+              stroke="#D4AF37"
               strokeOpacity="0.5"
               strokeWidth="2"
               initial={{ pathLength: reduce ? 1 : 0 }}
@@ -60,14 +60,14 @@ function CircuitField() {
         {[
           [330, 160], [330, 250], [360, 380], [620, 150], [600, 430], [440, 170], [550, 420],
         ].map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="5" fill="#0D1117" stroke="#00D9FF" strokeWidth="2" />
+          <circle key={i} cx={x} cy={y} r="5" fill="#110F0B" stroke="#F7D774" strokeWidth="2" />
         ))}
       </g>
     </svg>
   );
 }
 
-export function Hero() {
+export function HeroTile({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   const rise = (d: number) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
@@ -76,85 +76,65 @@ export function Hero() {
   });
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-line">
-      <div className="pcb-grid absolute inset-0 -z-20 opacity-60 [mask-image:radial-gradient(ellipse_at_60%_40%,black_30%,transparent_75%)]" aria-hidden />
+    <section className={`tile isolate flex flex-col justify-between bg-bg-2 ${className ?? ""}`} aria-labelledby="hero-title">
+      <div className="pcb-grid absolute inset-0 -z-20 opacity-50 [mask-image:radial-gradient(ellipse_at_70%_45%,black_25%,transparent_75%)]" aria-hidden />
       <div className="absolute inset-0 -z-10 opacity-90">
         <CircuitField />
       </div>
-      {/* keep traces quiet behind the headline so text stays readable */}
-      <div className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-bg via-bg/70 to-transparent lg:w-[55%]" aria-hidden />
-      <div className="absolute -right-40 top-10 -z-10 size-[520px] rounded-full bg-primary/15 blur-[120px]" aria-hidden />
+      {/* keep traces quiet behind the headline */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-bg-2 via-bg-2/80 to-transparent sm:via-bg-2/60" aria-hidden />
+      <div className="absolute -right-24 top-1/3 -z-10 size-[420px] rounded-full bg-primary/20 blur-[110px]" aria-hidden />
 
-      <div className="container-x grid min-h-[min(88vh,760px)] items-center gap-10 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-        <div className="relative">
-          <motion.h1 {...rise(0.1)} className="font-display text-[clamp(2.6rem,7vw,5.2rem)] font-bold leading-[0.95] tracking-[-0.02em]">
+      <div className="relative grid flex-1 items-center gap-6 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:p-12">
+        <div>
+          <motion.p {...rise(0)} className="led text-sm text-muted">
+            Components, boards and kits for makers in India
+          </motion.p>
+          <motion.h1 id="hero-title" {...rise(0.1)} className="mt-5 font-display text-[clamp(2.7rem,6.4vw,5.4rem)] font-bold leading-[0.92] tracking-[-0.03em]">
             <span className="block">BUILD.</span>
             <span className="block">INNOVATE.</span>
-            <span className="block bg-gradient-to-r from-cyan to-primary bg-clip-text text-transparent">CREATE.</span>
+            <span className="block text-accent">CREATE.</span>
           </motion.h1>
-          <motion.p {...rise(0.3)} className="mt-6 max-w-md text-lg text-muted">
+          <motion.p {...rise(0.3)} className="mt-6 max-w-sm text-lg text-muted">
             Everything you need to bring your electronic ideas to life.
           </motion.p>
           <motion.div {...rise(0.45)} className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="rounded-full">
               <Link to="/shop">Shop now</Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="rounded-full bg-bg-2/60 backdrop-blur">
               <a href="#categories">
                 Explore products
                 <ArrowDown className="size-4" aria-hidden />
               </a>
             </Button>
           </motion.div>
-          <motion.dl {...rise(0.6)} className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-6 text-sm">
-            <div>
-              <dt className="text-muted">Categories</dt>
-              <dd className="font-display text-xl font-semibold">10</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Free shipping</dt>
-              <dd className="font-display text-xl font-semibold">₹999+</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Payments</dt>
-              <dd className="font-display text-xl font-semibold">UPI, cards</dd>
-            </div>
-          </motion.dl>
         </div>
 
-        {/* board stack */}
-        <div className="relative mx-auto aspect-[4/3.4] w-full max-w-[560px]">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.92, rotate: -4 }}
-            animate={{ opacity: 1, scale: 1, rotate: -3 }}
-            transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="glass absolute inset-x-[6%] top-[14%] rounded-[28px] p-2 shadow-[0_40px_80px_-30px_rgba(22,119,255,.55)]"
-          >
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: -4 }}
+          animate={{ opacity: 1, scale: 1, rotate: -3 }}
+          transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mx-auto hidden w-full max-w-[440px] sm:block"
+        >
+          <div className="glass rounded-[26px] p-2 shadow-[0_40px_80px_-30px_rgba(212,175,55,.6)]">
             <ProductArt kind="board-esp32" className="w-full" title="ESP32 development board" />
+          </div>
+          <motion.div
+            animate={reduce ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -bottom-8 -left-6 w-[42%] rotate-[-6deg] rounded-2xl border border-line bg-card p-1.5 shadow-xl shadow-black/50"
+          >
+            <ProductArt kind="sensor-ultrasonic" className="w-full" title="Ultrasonic distance sensor" />
           </motion.div>
-          {[
-            { kind: "sensor-ultrasonic", cls: "left-[-2%] top-[-2%] w-[42%] rotate-[-8deg]", d: 0.55, label: "HC-SR04 sensor" },
-            { kind: "module-oled", cls: "right-[-3%] top-[0%] w-[34%] rotate-[7deg]", d: 0.7, label: "OLED display" },
-            { kind: "motor-servo", cls: "right-[2%] bottom-[-2%] w-[40%] rotate-[4deg]", d: 0.85, label: "Servo motor" },
-            { kind: "module-rfid", cls: "left-[2%] bottom-[0%] w-[34%] rotate-[-5deg]", d: 1, label: "RFID module" },
-          ].map((p) => (
-            <motion.div
-              key={p.kind}
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: p.d, ease: [0.16, 1, 0.3, 1] }}
-              className={`absolute ${p.cls}`}
-            >
-              <motion.div
-                animate={reduce ? undefined : { y: [0, -6, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: p.d }}
-                className="card rounded-2xl bg-card/90 p-1.5 shadow-xl shadow-black/50"
-              >
-                <ProductArt kind={p.kind} className="w-full" title={p.label} />
-              </motion.div>
-            </motion.div>
-          ))}
-        </div>
+          <motion.div
+            animate={reduce ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+            className="absolute -right-4 -top-8 w-[34%] rotate-[7deg] rounded-2xl border border-line bg-card p-1.5 shadow-xl shadow-black/50"
+          >
+            <ProductArt kind="module-oled" className="w-full" title="OLED display module" />
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

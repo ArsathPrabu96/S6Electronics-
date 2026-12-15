@@ -176,7 +176,8 @@ export default function ListingPage({ mode }: { mode: Mode }) {
           { label: mode === "search" ? "Search" : title },
         ]}
       />
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+      <div className="tile isolate mt-4 flex flex-wrap items-end justify-between gap-4 p-6 md:p-8">
+        <div className="pcb-grid absolute inset-0 -z-10 opacity-40 [mask-image:linear-gradient(to_left,black,transparent_60%)]" aria-hidden />
         <div>
           <h1 className="text-3xl font-semibold md:text-4xl">{title}</h1>
           {sub && <p className="mt-2 max-w-2xl text-muted">{sub}</p>}
@@ -189,7 +190,7 @@ export default function ListingPage({ mode }: { mode: Mode }) {
           <label className="sr-only" htmlFor="sort">
             Sort by
           </label>
-          <select id="sort" value={query.sort} onChange={(e) => set("sort", e.target.value)} className="field h-9 w-auto py-0 pr-8 text-sm">
+          <select id="sort" value={query.sort} onChange={(e) => set("sort", e.target.value)} className="field h-10 w-auto rounded-full py-0 pl-4 pr-8 text-sm">
             {SORTS.map((s) => (
               <option key={s.value} value={s.value}>
                 {s.label}
@@ -212,13 +213,13 @@ export default function ListingPage({ mode }: { mode: Mode }) {
         </div>
       )}
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[240px_1fr]">
+      <div className="mt-3 grid gap-3 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block" aria-label="Filters">
-          <div className="sticky top-36">
+          <div className="tile sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-display text-base font-semibold">Filters</h2>
               {activeCount > 0 && (
-                <button onClick={clearAll} className="text-sm text-cyan hover:underline">
+                <button onClick={clearAll} className="text-sm text-accent hover:underline">
                   Clear all
                 </button>
               )}
@@ -324,13 +325,13 @@ function Check({ label, checked, onChange, radio }: { label: string; checked: bo
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cn(
-          "grid size-4 shrink-0 place-items-center border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-cyan",
+          "grid size-4 shrink-0 place-items-center border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent",
           radio ? "rounded-full" : "rounded",
           checked ? "border-primary bg-primary" : "border-line bg-bg-2",
         )}
         aria-hidden
       >
-        {checked && <span className={cn("bg-white", radio ? "size-1.5 rounded-full" : "size-2 rounded-[2px]")} />}
+        {checked && <span className={cn("bg-bg", radio ? "size-1.5 rounded-full" : "size-2 rounded-[2px]")} />}
       </span>
       <span className={checked ? "text-fg" : undefined}>{label}</span>
     </label>

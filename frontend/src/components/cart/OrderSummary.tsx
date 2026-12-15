@@ -33,7 +33,7 @@ export function OrderSummary({
         <div className="mt-4">
           <p className="text-xs text-muted">Add {inr(toFree)} more for free shipping.</p>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
-            <div className="h-full rounded-full bg-gradient-to-r from-primary to-cyan" style={{ width: `${Math.min(100, ((freeAbove - toFree) / freeAbove) * 100)}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" style={{ width: `${Math.min(100, ((freeAbove - toFree) / freeAbove) * 100)}%` }} />
           </div>
         </div>
       )}
